@@ -42,4 +42,4 @@ SG: C248A65080E7CED9081DDB3C849A17AEC102B3D044A3F38E530DD28A4AC9B3D5934B5ECA3306
 
 Please store your secret key (SK) securely and copy PK and SG.
 
-Please make it so public people can not just update the wiki, thanks that would be great. Tomek, jaaek 👍 
+(Please make it so public people can not just update the wiki, thanks that would be great. Tomek, jaaek 👍 )
