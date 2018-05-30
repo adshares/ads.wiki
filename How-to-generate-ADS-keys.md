@@ -42,13 +42,4 @@ SG: C248A65080E7CED9081DDB3C849A17AEC102B3D044A3F38E530DD28A4AC9B3D5934B5ECA3306
 
 Please store your secret key (SK) securely and copy PK and SG.
 
-After this, pleace proceed to burning your tokens by sending them to this address, as showed below: 
-```
-0xb85ceD9593fa1c7CdB9eB101Bc5B2f6696Fd2D63
-```
-
-![](https://i.imgur.com/trQ9DZM.png)
-(Source: https://www.myetherwallet.com/)
-
-In the data field put your newly generated Public key (PK) so we know where to send your tokens after conversion.
-Your coins will automaticly be added onto your new wallet in the genises block. 
+Please make it so public people can not just update the wiki, thanks that would be great. Tomek, jaaek 👍 
