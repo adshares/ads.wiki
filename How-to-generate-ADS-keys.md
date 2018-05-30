@@ -3,7 +3,8 @@
 The software is developed for Linux platform. There is no intent to support other platforms. The software was tested on Debian and Ubuntu. To compile the software You need boost and ssl libraries. Check the Makefile if anything else is missing.
 
 ```
-sudo apt-get install openssl libboost-all-dev libssl-dev
+sudo apt-get update
+sudo apt-get install openssl libboost-all-dev libssl-dev git build-essential
 ```
 
 Start with cloning the git directory.
