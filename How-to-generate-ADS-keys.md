@@ -5,6 +5,7 @@ The software is developed for Linux platform. There is no intent to support othe
 ```
 sudo apt-get update
 sudo apt-get install openssl libboost-all-dev libssl-dev git build-essential
+sudo apt-get install build-essential
 ```
 
 Start with cloning the git directory.
