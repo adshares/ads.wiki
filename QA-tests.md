@@ -1,0 +1,1 @@
+Moved to [ads-tests](https://github.com/adshares/ads-tests)
