@@ -103,7 +103,10 @@ In addition a checksum verification result is returned (`checksum`) that can be 
 
 ## Fees
 
-Fees are expressed in 10^(-11)&nbsp;ESC = 0.00000000001&nbsp;ESC (the main ESC network token).
+Fees are expressed in `clicks`.
+
+`1 click` = `1e-11 ADS` = `0.00000000001 ADS` (the main ESC network token)
+
 Most transaction have a fixed fee. The minimum transaction fee is `TXS_MIN_FEE`.
 Broadcast transactions have a variable fee part proportional to the length of the broadcasted data string.
 Wire transfer transactions have a variable fee proportional to the transferred amount.
@@ -111,7 +114,7 @@ Wire transfer transactions have a variable fee proportional to the transferred a
 |name|amount|description
 |---|---|---|
 |`TXS_MIN_FEE`      <a name="def-txs-min-fee"></a>| 10,000 | minimum fee per transaction 
-|`TXS_DIV_FEE`      <a name="def-txs-div-fee"></a>| (600,000,000/year =&nbsp;0.006&nbsp;ESC/year) | dividend fee collected every dividend block 
+|`TXS_DIV_FEE`      <a name="def-txs-div-fee"></a>| (600,000,000/year =&nbsp;0.006&nbsp;ADS/year) | dividend fee collected every dividend block 
 |`TXS_KEY_FEE`      <a name="def-txs-key-fee"></a>| 10,000,000 | change account key fee
 |`TXS_BRO_FEE(x)`   <a name="def-txs-bro-fee"></a>| `TXS_MIN_FEE` if length<=32 bytes, 1000 for each next byte | broadcast message fee, x is message length in bytes
 |`TXS_PUT_FEE(x)`   <a name="def-txs-put-fee"></a>| x * 0.05% | local wires fee (weight), x is transferred amount
@@ -126,9 +129,9 @@ Wire transfer transactions have a variable fee proportional to the transferred a
 |`TXS_UUS_FEE`      <a name="def-txs-uus-fee"></a>| 10,000,000 | unset user status bits fee
 |`TXS_UBS_FEE`      <a name="def-txs-ubs-fee"></a>| 10,000,000 | unset bank status bits fee
 |`TXS_SAV_FEE`      <a name="def-txs-sav-fee"></a>| 10,000,000 | request account status confirmation in chain fee
-|`TXS_BNK_FEE`      <a name="def-txs-bnk-fee"></a>| 100,000,000,000,000 (=1000&nbsp;ESC) | create new bank fee
-|`TXS_BKY_FEE`      <a name="def-txs-bky-fee"></a>| 10,000,000,000 (=0.1&nbsp;ESC) | change bank key fee
-|`BANK_USER_FEE(x)` <a name="def-bank-user-fee"></a>| (60,000,000/year =&nbsp;0.0006&nbsp;ESC/year) * x | bank user fee, charged every block, x is a number of users created in a bank
+|`TXS_BNK_FEE`      <a name="def-txs-bnk-fee"></a>| 100,000,000,000,000 (=1000&nbsp;ADS) | create new bank fee
+|`TXS_BKY_FEE`      <a name="def-txs-bky-fee"></a>| 10,000,000,000 (=0.1&nbsp;ADS) | change bank key fee
+|`BANK_USER_FEE(x)` <a name="def-bank-user-fee"></a>| (60,000,000/year =&nbsp;0.0006&nbsp;ADS/year) * x | bank user fee, charged every block, x is a number of users created in a bank
 |`MESSAGE_FEE(x)`   <a name="def-message-fee"></a>| x + 4,096 | fee for each bank message sent to network, payed by bank operator, x is message length in bytes
 
 ## Examples
@@ -283,7 +286,7 @@ For remote accounts the fee is larger:
 
 `fee` = [`TXS_USR_FEE`](#def-txs-usr-fee) + [`TXS_RUS_FEE`](#def-txs-rus-fee)
 
-In addition to the fees the "minimum account creation balance" (`USER_MIN_MASS` = 0.00020000000 ESC) is deducted from the sending account and credited to the new account.
+In addition to the fees the "minimum account creation balance" (`USER_MIN_MASS` = 0.00020000000&nbsp;ADS) is deducted from the sending account and credited to the new account.
 In case of failure the balance is returned to the sending account.
 In case of remote account creation requests the network will return the "minimum account creation balance" to the sending account if the remote node fails to accept the request within the same block period.
 
@@ -989,7 +992,7 @@ The transaction does not have a `message` field compared to `send_one`.
 **Parameters**
 
 * `wires` json array with key value pairs.
-keys are destination accounts in standard account address format and values are amounts to be wired in `ESC`.
+keys are destination accounts in standard account address format and values are amounts to be wired in `ADS`.
 
 **Fees**
 
