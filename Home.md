@@ -264,7 +264,7 @@ No errors specific to this method are returned by `esc`.
 
 Create new user account.
 If no `node` parameter is provided or `node` is 0 the node will assume I request a new local account managed by the same node.
-If the `node` parameter us not 0 and not equal to the local node id, the node will assume that I request the creation of an account by a remote node (remote account).
+If the `node` parameter is not 0 and not equal to the local node id, the node will assume that I request the creation of an account by a remote node (remote account).
 Local account creation requests are cheaper and are processed immediately by the node (accepted or rejected).
 In case of success the node will modify the local account and modify the paired account id.
 Remote account creation requests are expensive and the success of the process depends on the response of the remote node.
@@ -274,7 +274,7 @@ In both cases (local and remote) the new account will have the same public key a
 
 **Parameters**
 
-* `node` node id [optional]
+* `node` node id in decimal format [optional]
 
 **Fees**
 
