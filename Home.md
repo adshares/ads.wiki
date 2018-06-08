@@ -309,7 +309,7 @@ No errors specific to this method are returned by `esc`.
 
 Create new node.
 Node creation is a process that requires synchronized effort of the network.
-The process can fail if there range of available ids is exhausted and there are no available zombie nodes.
+The process can fail if range of available ids is exhausted and there are no available zombie nodes.
 The new node id will be recorded in the logs of the sending account after the completion of the block.
 
 **Parameters**
@@ -319,6 +319,8 @@ none
 **Fees**
 
 `fee` = [`TXS_BNK_FEE`](#def-txs-bnk-fee)
+
+In addition to the fees the "minimum bank account creation balance" (`BANK_MIN_UMASS` = 1&nbsp;ADS) is deducted from the sending account and credited to the new account. In case of failure the balance is returned to the sending account.
 
 **Returns**
 
