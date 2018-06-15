@@ -994,7 +994,7 @@ The transaction does not have a `message` field compared to `send_one`.
 **Parameters**
 
 * `wires` json array with key value pairs.
-keys are destination accounts in standard account address format and values are amounts to be wired in `ADS`.
+Keys are destination accounts in standard account address format and values are amounts to be wired in `ADS`. All destination must be unique.
 
 **Fees**
 
@@ -1012,7 +1012,7 @@ On success returns the local [user account object](#user-account-object).
 
 **Errors**
 
-No errors specific to this method are returned by `esc`.
+`Duplicated target` when any destination appears in the wires array more than once.
 
 **Example**
 
