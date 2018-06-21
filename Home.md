@@ -718,7 +718,7 @@ Get list of signatures of a block.
 
 **Parameters**
 
-* `block` block time as integer [optional]
+* `block` block time as hexadecimal string [optional].
 If not provided previous block time will be used (last closed block)
 
 **Fees**
@@ -740,7 +740,7 @@ The function returns array of signatures.
 
 **Example**
 
-    echo '{"run":"get_signatures","block":"1508317920"}' | ./esc
+    echo '{"run":"get_signatures","block":"5B2B5B00"}' | ./esc
 
 ### get_block
 
@@ -748,7 +748,7 @@ Get the block header and the list of nodes.
 
 **Parameters**
 
-* `block` block time as integer [optional]
+* `block` block time as hexadecimal string [optional].
 If not provided previous block time will be used (last closed block)
 
 **Fees**
@@ -791,7 +791,7 @@ No errors specific to this method are returned by `esc`.
 
 **Example**
 
-    echo '{"run":"get_block","block":"1508317920"}' | ./esc
+    echo '{"run":"get_block","block":"5B2B5B00"}' | ./esc
 
 ### get_accounts
 
@@ -803,7 +803,7 @@ In the future the hash of the accounts should be returned as well.
 **Parameters**
 
 * `node` id of the node
-* `block` block time as integer [optional]
+* `block` block time as hexadecimal string [optional].
 If not provided previous block time will be used (last closed block)
 
 **Fees**
@@ -820,7 +820,7 @@ No errors specific to this method are returned by `esc`.
 
 **Example**
 
-    echo '{"run":"get_accounts","block":"1508317920","node":1}' | ./esc
+    echo '{"run":"get_accounts","block":"5B2B5B00","node":1}' | ./esc
 
 ### get_message_list
 
@@ -828,7 +828,7 @@ Get list of messages in a block.
 
 **Parameters**
 
-* `block` block time as integer [optional]
+* `block` block time as hexadecimal string [optional].
 If not provided previous block time will be used (last closed block)
 
 **Fees**
@@ -850,7 +850,7 @@ This transaction is not sent to the network, so there is no network fee.
 
 **Example**
 
-    echo '{"run":"get_message_list","block":"1508317920"}' | ./esc
+    echo '{"run":"get_message_list","block":"5B2B5B00"}' | ./esc
 
 ### get_message
 
@@ -860,7 +860,7 @@ Print message.
 
 * `node` id of the node
 * `node_msid` message id assigned by node
-* `block` block time as integer [optional]
+* `block` block time as hexadecimal string [optional].
 If not provided previous block time will be used (last closed block)
 
 **Fees**
@@ -894,7 +894,7 @@ This transaction is not sent to the network, so there is no network fee.
 
 **Example**
 
-    echo '{"run":"get_message","block":"1508317920","node":1,"node_msid":2}' | ./esc
+    echo '{"run":"get_message","block":"5B2B5B00","node":1,"node_msid":2}' | ./esc
 
 ### retrieve_funds
 
