@@ -1,26 +1,28 @@
-# ESC API
+# ADS API
 ---
 
-This document describes the format of the communication with the ESC wallet program (`esc`).
+This document describes the format of the communication with the ADS wallet program (`ads`).
 
 ## Command line parameters and config file options
 
-Run `esc -h` to get the list of command line options and config file parameters.
+Run `ads -h` to get the list of command line options and config file parameters.
 The default config file is settings.cfg.
 
 ```
-> ./esc -h
+> ads -h
+Usage: ads [settings]
 Generic options:
-  -v [ --version ]      print version string
-  -h [ --help ]         produce help message
+  -w [ --work-dir ] arg (=$HOME/.ads) working directory
+  -v [ --version ]                    print version string
+  -h [ --help ]                       produce help message
 
 Configuration [command_line + config_file]:
-  -P [ --port ] arg (=9080)      node port (for clients)
+  -P [ --port ] arg (=9091)      node port (for clients)
   -H [ --host ] arg (=127.0.0.1) node hostname or ip
   -A [ --address ] arg           address (don't use with --bank, --user)
   -b [ --bank ] arg              node id (don't use with --address)
   -u [ --user ] arg              user id (don't use with --address)
-  -i [ --msid ] arg              last message id
+  -i [ --msid ] arg (=0)         last message id
   -n [ --nice ] arg (=1)         request pretty json
   -o [ --olog ] arg (=1)         record submitted transactions in log file
   -d [ --dry-run ] arg (=0)      dry run (do not submit to network)
@@ -28,6 +30,7 @@ Configuration [command_line + config_file]:
   -s [ --secret ] arg            passphrase or private key [64chars in hex 
                                  format / 32bytes]
 ```
+In working directory cached data is stored. Default location is `$HOME/.ads` directory.
 
 ## Input values
 
@@ -38,7 +41,7 @@ The main input parameter (`run`) is the definition of the requested transaction 
 
 Example: `"run" : "get_me"`
 
-Binary input data must be provided in hexadecimal format without leading '0x' and with even number of characters (hexadecimal digids)
+Binary input data must be provided in hexadecimal format without leading '0x' and with even number of characters (hexadecimal digits)
 
 Example: `"pkey" : "2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63"`
 
@@ -52,7 +55,7 @@ Example:
 
 ## Return values
 
-In case of success `esc` returns json formatted objects. In case of error no objects are returned. Currently there is no support for reporting error codes.
+In case of success `ads` returns json formatted objects. In case of error no objects are returned. Currently there is no support for reporting error codes.
 
 Before submission of the transaction to the node some transaction input values are returned:
 * `tx.data` complete transaction byte stream (data) as hexadecimal string.
@@ -105,7 +108,7 @@ In addition a checksum verification result is returned (`checksum`) that can be 
 
 Fees are expressed in `clicks`.
 
-`1 click` = `1e-11 ADS` = `0.00000000001 ADS` (the main ESC network token)
+`1 click` = `1e-11 ADS` = `0.00000000001 ADS` (the main ADS network token)
 
 Most transaction have a fixed fee. The minimum transaction fee is `TXS_MIN_FEE`.
 Broadcast transactions have a variable fee part proportional to the length of the broadcasted data string.
@@ -137,7 +140,7 @@ Wire transfer transactions have a variable fee proportional to the transferred a
 ## Examples
 
 All examples start with the [get_me](#get_me) method call.
-This call is needed for `esc` to load the latest account data (the account hash) to correctly sign the next transaction.
+This call is needed for `ads` to load the latest account data (the account hash) to correctly sign the next transaction.
 This call is not needed if the account hash is provided as command line option or is set in the settings.cfg file.
 
 ## Methods
@@ -194,19 +197,19 @@ On success returns the updated local [user account object](#user-account-object)
 
 **Errors**
 
-* time of the transaction (set by the `esc` program) must not be bigger than node's current clock time + 1 second
+* time of the transaction (set by the `ads` program) must not be bigger than node's current clock time + 1 second
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"broadcast","message":"D69BCCF69C2D0F6CED025A05FA7F3BA687D1603AC1C8D9752209AC2BBF2C4D17"}') | ./esc
+    (echo '{"run":"get_me"}'; echo '{"run":"broadcast","message":"D69BCCF69C2D0F6CED025A05FA7F3BA687D1603AC1C8D9752209AC2BBF2C4D17"}') | ads -w .
 
 ### change_account_key
 
 Change public key of my account.
 The transaction takes as argument the signature of an empty string signed with the new private key.
 The signature is used only as the checksum of the new private key.
-The signature is only verified by `esc`.
-The signature is not verified by `escd`.
+The signature is only verified by `ads`.
+The signature is not verified by `adsd`.
 
 **Parameters**
 
@@ -223,11 +226,11 @@ On success returns the updated local [user account object](#user-account-object)
 
 **Errors**
 
-* in case of signature error `esc` returns "ERROR, bad new KEY empty string signature".
+* in case of signature error `ads` returns "ERROR, bad new KEY empty string signature".
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"change_account_key","pkey":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63","signature":"D050CCFC88086A13BC6633BF8267523E2E51607EE01D60AF40A3A1AA12E6F078B6AD9231335D774AE37E7CCF48401B7D9D7D1D68FB3BBB22508685BB31368905"}') | ./esc
+    (echo '{"run":"get_me"}'; echo '{"run":"change_account_key","pkey":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63","signature":"D050CCFC88086A13BC6633BF8267523E2E51607EE01D60AF40A3A1AA12E6F078B6AD9231335D774AE37E7CCF48401B7D9D7D1D68FB3BBB22508685BB31368905"}') | ads -w .
 
 ### change_node_key
 
@@ -253,12 +256,12 @@ On success returns the updated local [user account object](#user-account-object)
 
 **Errors**
 
-No errors specific to this method are returned by `esc`.
+No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"change_node_key","pkey":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63"}') | ./esc
-    (echo '{"run":"get_me"}'; echo '{"run":"change_node_key","pkey":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63","node":"16"}') | ./esc
+    (echo '{"run":"get_me"}'; echo '{"run":"change_node_key","pkey":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"change_node_key","pkey":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63","node":"16"}') | ads -w .
 
 ### create_account
 
@@ -298,12 +301,12 @@ For remote account creation future logs must be examined to check for the id of 
 
 **Errors**
 
-No errors specific to this method are returned by `esc`.
+No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"create_account"}') | ./esc
-    (echo '{"run":"get_me"}'; echo '{"run":"create_account","node":"16"}') | ./esc
+    (echo '{"run":"get_me"}'; echo '{"run":"create_account"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"create_account","node":"16"}') | ads -w .
 
 ### create_node
 
@@ -328,11 +331,11 @@ On success returns the updated local [user account object](#user-account-object)
 
 **Errors**
 
-No errors specific to this method are returned by `esc`.
+No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"create_node"}') | ./esc
+    (echo '{"run":"get_me"}'; echo '{"run":"create_node"}') | ads -w .
 
 ### get_account
 
@@ -360,11 +363,11 @@ Both objects may differ if local transactions submitted from the account are not
 
 **Errors**
 
-No errors specific to this method are returned by `esc`.
+No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    echo '{"run":"get_account","address":"000F-0000000F-XXXX"}' | ./esc
+    echo '{"run":"get_account","address":"000F-0000000F-XXXX"}' | ads -w .
 
 ### get_blocks
 
@@ -378,7 +381,7 @@ The repository will grow approximately only by 32 bytes with every new block and
 **Parameters**
 
 * `from` first block time in seconds since epoch as decimal number [optional].
-If parameter is missing `esc` will request the download starting after the last locally stored block header.
+If parameter is missing `ads` will request the download starting after the last locally stored block header.
 If local block header repository is empty 0 will be passed to the node and the node will set this parameter to the time of the first block it knows.
 * `to` block time of the last block to download, in seconds since epoch as decimal number [optional].
 If parameter is missing the node will send all blocks from the starting block until the last known block on the network.
@@ -398,7 +401,7 @@ Local block and VIP keys repository is updated.
 
 **Errors**
 
-`esc` will report many communication and validation errors specific for the method.
+`ads` will report many communication and validation errors specific for the method.
 
 Communication errors include:
 * `ERROR, failed to read VIP keys for first hash`
@@ -421,7 +424,7 @@ In case of error local block archive (block headers) will not be updated.
 
 **Example**
 
-    echo '{"run":"get_blocks","from":0,"to":0}' | ./esc
+    echo '{"run":"get_blocks","from":0,"to":0}' | ads -w .
 
 ### get_broadcast
 
@@ -433,7 +436,7 @@ It is possible that broadcast messages are duplicated or copies of them are in d
 The node guaranties that at least one copy of the broadcast message is in the log file of the block in which the broadcast message is included.
 Logs from older blocks are expected to remain unchanged on a node, unless the node will resync these blocks again.
 
-`esc` keeps a local archive of broadcast message log files in the 'bro/' directory. `esc` will automatically request missing log files from the node.
+`ads` keeps a local archive of broadcast message log files in the 'bro/' directory. `ads` will automatically request missing log files from the node.
 If the downloaded log file is from an uncompleted block the log file will not be saved in local archive.
 
 **Parameters**
@@ -479,17 +482,17 @@ If the supplied block time is in an unknown, future block the node will return a
 
 **Errors**
 
-No errors specific to this method are returned by `esc`.
+No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    echo '{"run":"get_broadcast","from":1491210824)' | ./esc
+    echo '{"run":"get_broadcast","from":1491210824)' | ads -w .
 
 ### get_log
 
 Download and store my transaction log. The log includes incoming and outgoing transactions.
-With every `get_log` method call `esc` will read the local log archive of the user to load the time of the latest downloaded log entry.
-`esc` will then request from the node log entries not earlier than the time loaded from the archive.
+With every `get_log` method call `ads` will read the local log archive of the user to load the time of the latest downloaded log entry.
+`ads` will then request from the node log entries not earlier than the time loaded from the archive.
 Downloaded entries will be checked for duplicates and appended to the local archive.
 After download and store the method will print all entries starting from the time provided in the `from` parameter.
 
@@ -620,7 +623,7 @@ For some transaction some fields are not available.
 
 **Example**
 
-    echo '{"run":"get_log","from":1491210824}' | ./esc
+    echo '{"run":"get_log","from":1491210824}' | ads -w .
 
 ### get_me
 
@@ -681,7 +684,7 @@ For some transaction type the meaning of the reported fields (abank, auser, amsi
 
 **Example**
 
-    echo '{"run":"get_transaction","txid":"0001:00000002:0001"}' | ./esc
+    echo '{"run":"get_transaction","txid":"0001:00000002:0001"}' | ads -w .
 
 ### get_vipkyes
 
@@ -710,7 +713,7 @@ This transaction is not sent to the network, so there is no network fee.
 
 **Example**
 
-    echo '{"run":"get_vipkeys","viphash":"D3FD529F6305F574BA22F3BDF761B4778094CB38958300ACDF21D35BE03BDC4F"}' | ./esc
+    echo '{"run":"get_vipkeys","viphash":"D3FD529F6305F574BA22F3BDF761B4778094CB38958300ACDF21D35BE03BDC4F"}' | ads -w .
 
 ### get_signatures
 
@@ -740,7 +743,7 @@ The function returns array of signatures.
 
 **Example**
 
-    echo '{"run":"get_signatures","block":"5B2B5B00"}' | ./esc
+    echo '{"run":"get_signatures","block":"5B2B5B00"}' | ads -w .
 
 ### get_block
 
@@ -787,11 +790,11 @@ Array of nodes is returned as well.
 
 **Errors**
 
-No errors specific to this method are returned by `esc`.
+No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    echo '{"run":"get_block","block":"5B2B5B00"}' | ./esc
+    echo '{"run":"get_block","block":"5B2B5B00"}' | ads -w .
 
 ### get_accounts
 
@@ -816,11 +819,11 @@ This transaction is not sent to the network, so there is no network fee.
 
 **Errors**
 
-No errors specific to this method are returned by `esc`.
+No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    echo '{"run":"get_accounts","block":"5B2B5B00","node":1}' | ./esc
+    echo '{"run":"get_accounts","block":"5B2B5B00","node":1}' | ads -w .
 
 ### get_message_list
 
@@ -841,7 +844,7 @@ This transaction is not sent to the network, so there is no network fee.
 * `messages.node` node id, author of the message
 * `messages.node_msid` message id assigned by the node
 * `messages.hash` hash of the message
-* `msghash_calculated` hash calculated by `esc` returned if different from `msghash`
+* `msghash_calculated` hash calculated by `ads` returned if different from `msghash`
 * `confirmed` confirmation of the correct hash calculation (yes|no)
 
 **Errors**
@@ -850,7 +853,7 @@ This transaction is not sent to the network, so there is no network fee.
 
 **Example**
 
-    echo '{"run":"get_message_list","block":"5B2B5B00"}' | ./esc
+    echo '{"run":"get_message_list","block":"5B2B5B00"}' | ads -w .
 
 ### get_message
 
@@ -894,7 +897,7 @@ This transaction is not sent to the network, so there is no network fee.
 
 **Example**
 
-    echo '{"run":"get_message","block":"5B2B5B00","node":1,"node_msid":2}' | ./esc
+    echo '{"run":"get_message","block":"5B2B5B00","node":1,"node_msid":2}' | ads -w .
 
 ### retrieve_funds
 
@@ -923,11 +926,11 @@ On success returns the local [user account object](#user-account-object).
 
 **Errors**
 
-No errors specific to this method are returned by `esc`.
+No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"retrieve_funds","address":"0002-00000001-XXXX"}') | ./esc
+    (echo '{"run":"get_me"}'; echo '{"run":"retrieve_funds","address":"0002-00000001-XXXX"}') | ads -w .
 
 ### send_again
 
@@ -948,7 +951,7 @@ Returns the results as expected from the original transaction.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"send_again","data":"05010000000000010000004A3CC9580200020000000000204E0000000000000300000000003075000000000000521B9E6932FD4973EC8364662B898249635C777BB0AA801F7DA5E9423C920EAECC39AD7B519FF6C6D27E43B9B294C0504816CE20735F11E9D8A252CF8A686806"}') | ./esc
+    (echo '{"run":"get_me"}'; echo '{"run":"send_again","data":"05010000000000010000004A3CC9580200020000000000204E0000000000000300000000003075000000000000521B9E6932FD4973EC8364662B898249635C777BB0AA801F7DA5E9423C920EAECC39AD7B519FF6C6D27E43B9B294C0504816CE20735F11E9D8A252CF8A686806"}') | ads -w .
 
 ### send_one
 
@@ -958,7 +961,7 @@ Payments to account managed by a different node are more expensive.
 **Parameters**
 
 * `address` destination account id in the standard format "NNNN-UUUUUUUU-XXXX".
-* `amount` in `ESC`.
+* `amount` in `ADS`.
 * `message` a 32 bytes long message in hexadecimal format [optional].
 
 **Fees**
@@ -979,11 +982,11 @@ On success returns the local [user account object](#user-account-object).
 
 **Errors**
 
-No errors specific to this method are returned by `esc`.
+No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"send_one","address":"0003-00000000-XXXX","amount":2.1,"message":"000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F"}') | ./esc
+    (echo '{"run":"get_me"}'; echo '{"run":"send_one","address":"0003-00000000-XXXX","amount":2.1,"message":"000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F"}') | ads -w .
 
 ### send_many
 
@@ -1016,7 +1019,7 @@ On success returns the local [user account object](#user-account-object).
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"send_many","wires":{"0002-00000000-XXXX":20000.0,"0003-00000000-XXXX":0.003}}') | ./esc
+    (echo '{"run":"get_me"}'; echo '{"run":"send_many","wires":{"0002-00000000-XXXX":20000.0,"0003-00000000-XXXX":0.003}}') | ads -w .
 
 ### set_account_status
 
@@ -1041,11 +1044,11 @@ On success returns the local [user account object](#user-account-object).
 
 **Errors**
 
-No errors specific to this method are returned by `esc`.
+No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"set_account_status","address":"0001-00000000-XXXX","status":"10"}') | ./esc
+    (echo '{"run":"get_me"}'; echo '{"run":"set_account_status","address":"0001-00000000-XXXX","status":"10"}') | ads -w .
 
 This transaction will set the 2nd and the 4th bit of the destination account status to 1.
 
@@ -1073,11 +1076,11 @@ On success returns the local [user account object](#user-account-object).
 
 **Errors**
 
-No errors specific to this method are returned by `esc`.
+No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"set_node_status","node":"1","status":"8"}') | ./esc
+    (echo '{"run":"get_me"}'; echo '{"run":"set_node_status","node":"1","status":"8"}') | ads -w .
 
 This transaction will set the 4th bit of the destination node status to 1.
 
@@ -1104,11 +1107,11 @@ On success returns the local [user account object](#user-account-object).
 
 **Errors**
 
-No errors specific to this method are returned by `esc`.
+No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"unset_account_status","address":"0001-00000000-XXXX","status":"10"}') | ./esc
+    (echo '{"run":"get_me"}'; echo '{"run":"unset_account_status","address":"0001-00000000-XXXX","status":"10"}') | ads -w .
 
 This transaction will set the 2nd and the 4th bit of the destination account status to 0.
 
@@ -1136,10 +1139,10 @@ On success returns the local [user account object](#user-account-object).
 
 **Errors**
 
-No errors specific to this method are returned by `esc`.
+No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"unset_node_status","node":"1","status":"8"}') | ./esc
+    (echo '{"run":"get_me"}'; echo '{"run":"unset_node_status","node":"1","status":"8"}') | ads -w .
 
 This transaction will set the 4th bit of the destination node status to 0.
