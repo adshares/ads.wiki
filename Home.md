@@ -760,33 +760,35 @@ This transaction is not sent to the network, so there is no network fee.
 
 **Returns**
 
-* `block.now` block time
-* `block.msg` number of messages
-* `block.nod` number of nodes
-* `block.div` dividend
+* `block.id` block time as hex
+* `block.time` block time as decimal
+* `block.message_count` number of messages
 * `block.oldhash` old block hash
 * `block.minhash` input block hash
 * `block.msghash` hash of messages
 * `block.nodhash` hash of nodes
 * `block.viphash` hash of vip public keys
 * `block.nowhash` block hash
-* `block.vok` confirming signatures
-* `block.vno` forking signatures
-* `block.vtot` total number of signatures
-* `block.pay` is true if this is the first block in the dividend period
+* `block.vote_yes` confirming signatures
+* `block.vote_no` forking signatures
+* `block.vote_total` total number of signatures
+* `block.node_count` number of nodes (includes technical node `0000`)
+* `block.dividend_balance` dividend
+* `block.dividend_pay` is true if this is the first block in the dividend period
 
 Array of nodes is returned as well.
 
-* `block.nodes.pk` public key of the node
+* `block.nodes.id` node id
+* `block.nodes.public_key` public key of the node	
 * `block.nodes.hash` hash of accounts
-* `block.nodes.msha` hash of last message
+* `block.nodes.message_hash` hash of last message
 * `block.nodes.msid` id of last message
 * `block.nodes.mtim` time of last message
 * `block.nodes.balance` sum of account balances
 * `block.nodes.status` status
-* `block.nodes.users` number of accounts
+* `block.nodes.account_count` number of accounts
 * `block.nodes.port` port number for blockchain messaging
-* `block.nodes.ipv4` ip of the node as integer
+* `block.nodes.ipv4` ip of the node
 
 **Errors**
 
