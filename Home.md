@@ -213,8 +213,8 @@ The signature is not verified by `adsd`.
 
 **Parameters**
 
-* `pkey` new public key as hexadecimal string
-* `signature` signature (as hexadecimal string) of an empty string signed with the new private key
+* `public` new public key as hexadecimal string
+* `confirm` signature (as hexadecimal string) of an empty string signed with the new private key
 
 **Fees**
 
@@ -230,7 +230,7 @@ On success returns the updated local [user account object](#user-account-object)
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"change_account_key","pkey":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63","signature":"D050CCFC88086A13BC6633BF8267523E2E51607EE01D60AF40A3A1AA12E6F078B6AD9231335D774AE37E7CCF48401B7D9D7D1D68FB3BBB22508685BB31368905"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"change_account_key","public_key":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63","confirm":"D050CCFC88086A13BC6633BF8267523E2E51607EE01D60AF40A3A1AA12E6F078B6AD9231335D774AE37E7CCF48401B7D9D7D1D68FB3BBB22508685BB31368905"}') | ads -w .
 
 ### change_node_key
 
