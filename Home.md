@@ -43,7 +43,7 @@ Example: `"run" : "get_me"`
 
 Binary input data must be provided in hexadecimal format without leading '0x' and with even number of characters (hexadecimal digits)
 
-Example: `"pkey" : "2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63"`
+Example: `"public_key" : "2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63"`
 
 Integer values (for example amount of coins) must be provided in decimal format.
 Time values must be provided in seconds since the beginning of current epoch.
@@ -243,7 +243,7 @@ Only the master VIP node has the right to do this and only keys of double-spend 
 
 **Parameters**
 
-* `pkey` new public key
+* `public_key` new public key
 * `node` node id [optional]
 
 **Fees**
@@ -260,8 +260,8 @@ No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"change_node_key","pkey":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63"}') | ads -w .
-    (echo '{"run":"get_me"}'; echo '{"run":"change_node_key","pkey":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63","node":"16"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"change_node_key","public_key":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"change_node_key","public_key":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63","node":"16"}') | ads -w .
 
 ### create_account
 
