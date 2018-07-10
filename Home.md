@@ -482,7 +482,8 @@ If the supplied block time is in an unknown, future block the node will return a
 
 **Errors**
 
-No errors specific to this method are returned by `ads`.
+* `Broadcast not ready, try again later` Broadcast messages are not ready. Need to wait and retry,
+* `No broadcast file to send` Block has not messages. Need to check next block.
 
 **Example**
 
