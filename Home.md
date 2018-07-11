@@ -213,7 +213,7 @@ The signature is not verified by `adsd`.
 
 **Parameters**
 
-* `public` new public key as hexadecimal string
+* `public_key` new public key as hexadecimal string
 * `confirm` signature (as hexadecimal string) of an empty string signed with the new private key
 
 **Fees**
@@ -401,6 +401,9 @@ Local block and VIP keys repository is updated.
 
 **Errors**
 
+Most common error message is `No new blocks to download`. It means that all blocks were updated.
+It is advised to call `get_block` function until this error occurs.
+
 `ads` will report many communication and validation errors specific for the method.
 
 Communication errors include:
@@ -421,6 +424,7 @@ Validation errors include:
 * `ERROR vipkey (...) failed ...` [not fatal]
 
 In case of error local block archive (block headers) will not be updated.
+
 
 **Example**
 
