@@ -848,9 +848,7 @@ This transaction is not sent to the network, so there is no network fee.
 **Returns**
 
 * `msghash` hash of messages in the block
-* `messages.node` node id, author of the message
-* `messages.node_msid` message id assigned by the node
-* `messages.hash` hash of the message
+* `messages` list of message ids in the block in format `NNNN:MMMMMMMM` `node:msid`
 * `msghash_calculated` hash calculated by `ads` returned if different from `msghash`
 * `confirmed` confirmation of the correct hash calculation (yes|no)
 
@@ -868,10 +866,9 @@ Print message.
 
 **Parameters**
 
-* `node` id of the node
-* `node_msid` message id assigned by node
+* `message_id` message id as returned by `get_message_list`
 * `block` block time as hexadecimal string [optional].
-If not provided previous block time will be used (last closed block)
+If not provided previous block time will be automatically calculated
 
 **Fees**
 
@@ -879,6 +876,8 @@ This transaction is not sent to the network, so there is no network fee.
 
 **Returns**
 
+* `block_id` block in which message was included
+* `message_id` message id assigned by network
 * `node` id of the node
 * `node_msid` message id assigned by node
 * `time` time of the message as integer
