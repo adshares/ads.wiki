@@ -1,6 +1,3 @@
-# ADS API
----
-
 This document describes the format of the communication with the ADS wallet program (`ads`).
 
 ## Command line parameters and config file options
