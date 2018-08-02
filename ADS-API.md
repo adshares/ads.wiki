@@ -153,6 +153,7 @@ name | description
 [change_node_key](#change_node_key) | change public key of a node
 [create_account](#create_account) | create new user account
 [create_node](#create_node) | create new node
+[decode_raw](#decode_raw) | decode transaction
 [get_account](#get_account) | get account info by address
 [get_blocks](#get_blocks) | download and store block headers
 [get_broadcast](#get_broadcast) | download broadcast messages
@@ -335,6 +336,36 @@ No errors specific to this method are returned by `ads`.
 **Example**
 
     (echo '{"run":"get_me"}'; echo '{"run":"create_node"}') | ads -w .
+
+### decode_raw
+
+Decodes transaction encoded as hexadecimal string.
+
+All transactions are binary encoded before sending to network. This encoded string in hexadecimal format is returned to user in reponse field `tx.data`.
+Function `decode_raw` allows user to decode transaction back if needed.
+
+**Parameters**
+
+* `data` transaction encoded as hexadecimal string. Length of string depends on transaction type,
+* `signature` signature of the transaction [optional].
+
+**Fees**
+
+This transaction is not sent to the network, so there is no network fee.
+
+**Returns**
+
+On success returns decoded transaction in JSON format.
+
+**Errors**
+
+No errors specific to this method are returned.
+
+**Example**
+
+```
+{"run":"decode_raw","data":"040100000000000D0000008F56605B01000100000000A0724E180900000000000000000000000000000000000000000000000000000000000000000000","signature":"59707836D82E184546D243F3F61D8DFA12F9A7DF45EC61CE04B33C15788660A08DE32D697A6AC06635D719EA393DCA10896A1F0BC96C4C63DA193D298A61E50A"}
+```
 
 ### get_account
 
