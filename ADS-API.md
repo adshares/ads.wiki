@@ -14,7 +14,7 @@ Generic options:
   -h [ --help ]                       produce help message
 
 Configuration [command_line + config_file]:
-  -P [ --port ] arg (=9091)      node port (for clients)
+  -P [ --port ] arg (=6511)      node port (for clients)
   -H [ --host ] arg (=127.0.0.1) node hostname or ip
   -A [ --address ] arg           address (don't use with --bank, --user)
   -b [ --bank ] arg              node id (don't use with --address)
@@ -24,10 +24,12 @@ Configuration [command_line + config_file]:
   -o [ --olog ] arg (=1)         record submitted transactions in log file
   -d [ --dry-run ] arg (=0)      dry run (do not submit to network)
   -x [ --hash ] arg              last hash [64chars in hex format / 32bytes]
-  -s [ --secret ] arg            passphrase or private key [64chars in hex 
+  -s [ --secret ] [=arg(=-)]     passphrase or private key [64chars in hex 
                                  format / 32bytes]
 ```
 In working directory cached data is stored. Default location is `$HOME/.ads` directory.
+
+If `--secret` parameter is used, but has default value `-`, private key will be read from stdin.
 
 ## Input values
 
