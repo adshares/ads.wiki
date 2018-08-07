@@ -40,21 +40,23 @@ The main input parameter (`run`) is the definition of the requested transaction 
 
 Example: `"run" : "get_me"`
 
-Binary input data must be provided in hexadecimal format without leading '0x' and with even number of characters (hexadecimal digits)
+Binary input data must be provided in hexadecimal format without leading '0x' and with even number of characters (hexadecimal digits).
 
 Example: `"public_key" : "2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63"`
 
 Integer values (for example amount of coins) must be provided in decimal format.
 Time values must be provided in seconds since the beginning of current epoch.
-Special formats are used for account addresses, and transaction ids.
+Special formats are used for account addresses, transaction, message and block ids.
 
 Example:
-* `address` : "00FF-0AB01234-XXXX" (16 hexadecimal character separate with 2 '-', 'XXXX' allowed as last string)
-* `txid` : "00FF:000000AB:000C" (16 hexadecimal characters separated by 2 ':')
+* `address` : "00FF-0AB01234-XXXX" (16 hexadecimal characters separate with 2 '-', 'XXXX' is allowed as last part of string).
+* `txid` : "00FF:000000AB:000C" (16 hexadecimal characters separated by 2 ':').
+* `message_id` : "000F:000000AB" (12 hexadecimal characters separated by ':').
+* `block_id` : "5B695BA0" (8 hexadecimal characters).
 
 ## Return values
 
-In case of success `ads` returns json formatted objects. In case of error no objects are returned. Currently there is no support for reporting error codes.
+In case of success `ads` returns json formatted objects. In case of error json response has an `error` field.
 
 Before submission of the transaction to the node some transaction input values are returned:
 * `tx.data` complete transaction byte stream (data) as hexadecimal string.
@@ -69,8 +71,8 @@ Some of the above parameters are returned only for specific methods or n specifi
 Further processing of the transaction stops if the `--dry-run` switch is set and the transaction is not submitted to the node.
 
 If the transaction was submitted to the node and is scheduled for broadcast on the network, the node returns a transaction identifier:
-* `tx.id` in format 'NNNN:MMMMMMMM:PPPP' (NNNN: node id, MMMMMMMM: node message id, PPPP: position)
-* `tx.node_msid` node message id [integer].
+* `tx.id` in format 'NNNN:MMMMMMMM:PPPP' (NNNN: node id, MMMMMMMM: node message number, PPPP: position).
+* `tx.node_msid` node message number [integer].
 * `tx.node_mpos` transaction position in message [integer].
 
 If the transaction was successful the node returns the updated local [user account object](#user-account-object).
@@ -86,11 +88,11 @@ The global account object is the state of the account as seen by the network, po
 Local account object includes following fields:
 * `account.address` account id in the standard format "NNNN-UUUUUUUU-XXXX".
 * `account.node` node id as integer.
-* `account.id` user id of the account.
+* `account.id` user id of the account (number of account in node).
 * `account.msid` last transaction number (number of submitted transactions + 1).
 * `account.time` time of last transaction in second since epoch (integer).
 * `account.date` time as date string.
-* `account.status` 16 status bits ad integer.
+* `account.status` 16 status bits as integer.
 * `account.paired_node` node of a linked account (account with same public key) as integer
 * `account.paired_id` user id of the linked account.
 * `account.paired_address` address of the cousin account, displayed only if there is a linked account. A linked account info is recorded in this account if a new account was created as result of a request from this account or if an account from a different node requested fund retrieval from this account.
@@ -138,9 +140,9 @@ Wire transfer transactions have a variable fee proportional to the transferred a
 
 ## Examples
 
-All examples start with the [get_me](#get_me) method call.
-This call is needed for `ads` to load the latest account data (the account hash) to correctly sign the next transaction.
-This call is not needed if the account hash is provided as command line option or is set in the settings.cfg file.
+Many examples start with the [get_me](#get_me) method call.
+This call is needed for `ads` to load the latest account data (the account msid and hash) to correctly sign the next transaction.
+This call is not needed if the account msid and hash is provided as command line option or is set in the settings.cfg file.
 
 ## Methods
 
@@ -499,7 +501,7 @@ The method returns info about the broadcast transactions in the log file. The tr
 * `node` node of the sender (integer)
 * `account` account id of the sender (integer)
 * `address` account address of the sender (address format)
-* `account_msid` message id of the sender (integer)
+* `account_msid` message number of the sender (integer)
 * `time` time of the transaction in seconds (integer)
 * `date` time of the transaction ad date string
 * `message` broadcasted message in hexadecimal format
@@ -508,7 +510,7 @@ The method returns info about the broadcast transactions in the log file. The tr
 * `input_hash` transaction input hash used when signing in hexadecimal format
 * `public_key` public key of the sender when signing in hexadecimal format
 * `verify` failed|passed , result of the verification of the signature
-* `node_msid` node message id of the message
+* `node_msid` node message number of the message
 * `node_mpos` position of the broadcast transaction in message
 * `id` id of the transaction (transaction id format)
 
@@ -569,7 +571,7 @@ The following transactions are incoming transactions initiated by the network:
 * `account.badblock` server failed after this block time (in seconds)
 
 `node_started` without error:
-* `node_start_msid` node message id when node started
+* `node_start_msid` node message number when node started
 * `node_start_block` block time when node started (in seconds)
 * `dividend` added dividend
 Info about my account is returned at node start
@@ -585,14 +587,14 @@ Info about my account is returned at node start
 * `account.address` address of the account
 
 `dividend` record:
-* `node_msid` node message id ad dividend block
+* `node_msid` node message number
 * `node_block` dividend block time (in seconds)
 * `dividend` added dividend
 
 `bank_profit` from a message
 * `profit` profit for the node
 * `node` node sending the message
-* `node_msid` node message id of the message
+* `node_msid` node message number
 * `profit_fee` fees on local transactions (if my node's message)
 * `profit_div` fees on account maintenance (if my node's message)
 
@@ -633,7 +635,7 @@ For some transaction some fields are not available.
 * `account` user id of the sender or receiver
 * `address` account address of the sender or receiver
 * `node_block` block time of the transaction
-* `node_msid` mode message id of the transaction
+* `node_msid` node message number of the transaction
 * `account_msid` transaction id of the sender
 * `amount` amount transferred
 * `sender_fee` fee paid
@@ -676,7 +678,7 @@ Only validated transactions are stored in local archive.
 
 **Parameters**
 
-* `txid` in format 'NNNN:MMMMMMMM:PPPP' (NNNN: node id, MMMMMMMM: node message id, PPPP: position)
+* `txid` in format 'NNNN:MMMMMMMM:PPPP' (NNNN: node id, MMMMMMMM: node message number, PPPP: position)
 
 **Fees**
 
@@ -688,7 +690,7 @@ A transaction object is returned.
 * `network_tx.id` transaction id in format 'NNNN:MMMMMMMM:PPPP'
 * `network_tx.block_id` block id
 * `network_tx.node_id` node id
-* `network_tx.node_msid` node message id
+* `network_tx.node_msid` node message number
 * `network_tx.position` position in message
 * `network_tx.len` length of the transaction data
 * `network_tx.hash_path_len` number of hashes in hash path (path to block hash)
@@ -817,7 +819,7 @@ Array of nodes is returned as well.
 * `block.nodes.public_key` public key of the node	
 * `block.nodes.hash` hash of accounts
 * `block.nodes.message_hash` hash of last message
-* `block.nodes.msid` id of last message
+* `block.nodes.msid` number of last message
 * `block.nodes.mtim` time of last message
 * `block.nodes.balance` sum of account balances
 * `block.nodes.status` status
@@ -909,7 +911,7 @@ This transaction is not sent to the network, so there is no network fee.
 * `block_id` block in which message was included
 * `message_id` message id assigned by network
 * `node` id of the node
-* `node_msid` message id assigned by node
+* `node_msid` message number assigned by node
 * `time` time of the message as integer
 * `length` length of the message in bytes
 * `hash` hash of the message
