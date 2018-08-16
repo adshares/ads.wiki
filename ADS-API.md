@@ -3,7 +3,6 @@ This document describes the format of the communication with the ADS wallet prog
 ## Command line parameters and config file options
 
 Run `ads -h` to get the list of command line options and config file parameters.
-The default config file is settings.cfg.
 
 ```
 > ads -h
@@ -27,7 +26,23 @@ Configuration [command_line + config_file]:
   -s [ --secret ] [=arg(=-)]     passphrase or private key [64chars in hex 
                                  format / 32bytes]
 ```
-In working directory cached data is stored. Default location is `$HOME/.ads` directory.
+
+The default config file is `settings.cfg`.
+You can store authentication data inside `settings.cfg` file or pass them as parameters.
+
+Sample content of settings.cfg file:
+```
+port=6511
+host=127.0.0.1
+address=0001-00000000-XXXX
+secret=0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF
+```
+is equivalent to following parameters:
+```
+--port=6511 --host=127.0.0.1 --address=0001-00000000-XXXX --secret=0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF
+```
+
+Config file should be placed in **working directory**, where cached data is stored as well. Default location is `$HOME/.ads` directory.
 
 If `--secret` parameter is used, but has default value `-`, private key will be read from stdin.
 
@@ -203,7 +218,7 @@ On success returns the updated local [user account object](#user-account-object)
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"broadcast","message":"D69BCCF69C2D0F6CED025A05FA7F3BA687D1603AC1C8D9752209AC2BBF2C4D17"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"broadcast","message":"D69BCCF69C2D0F6CED025A05FA7F3BA687D1603AC1C8D9752209AC2BBF2C4D17"}') | ads
 
 ### change_account_key
 
@@ -232,7 +247,7 @@ On success returns the updated local [user account object](#user-account-object)
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"change_account_key","public_key":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63","confirm":"D050CCFC88086A13BC6633BF8267523E2E51607EE01D60AF40A3A1AA12E6F078B6AD9231335D774AE37E7CCF48401B7D9D7D1D68FB3BBB22508685BB31368905"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"change_account_key","public_key":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63","confirm":"D050CCFC88086A13BC6633BF8267523E2E51607EE01D60AF40A3A1AA12E6F078B6AD9231335D774AE37E7CCF48401B7D9D7D1D68FB3BBB22508685BB31368905"}') | ads
 
 ### change_node_key
 
@@ -262,8 +277,8 @@ No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"change_node_key","public_key":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63"}') | ads -w .
-    (echo '{"run":"get_me"}'; echo '{"run":"change_node_key","public_key":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63","node":"16"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"change_node_key","public_key":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63"}') | ads
+    (echo '{"run":"get_me"}'; echo '{"run":"change_node_key","public_key":"2D1FC97FA56B785E0FDAE5752DE613BAD7FBBB5EBBB46DAEE5DBFA822F976B63","node":"16"}') | ads
 
 ### create_account
 
@@ -307,8 +322,8 @@ No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"create_account"}') | ads -w .
-    (echo '{"run":"get_me"}'; echo '{"run":"create_account","node":"16"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"create_account"}') | ads
+    (echo '{"run":"get_me"}'; echo '{"run":"create_account","node":"16"}') | ads
 
 ### create_node
 
@@ -337,7 +352,7 @@ No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"create_node"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"create_node"}') | ads
 
 ### decode_raw
 
@@ -399,7 +414,7 @@ No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    echo '{"run":"get_account","address":"000F-0000000F-XXXX"}' | ads -w .
+    echo '{"run":"get_account","address":"000F-0000000F-XXXX"}' | ads
 
 ### get_blocks
 
@@ -460,7 +475,7 @@ In case of error local block archive (block headers) will not be updated.
 
 **Example**
 
-    echo '{"run":"get_blocks","from":0,"to":0}' | ads -w .
+    echo '{"run":"get_blocks","from":0,"to":0}' | ads
 
 ### get_broadcast
 
@@ -523,7 +538,7 @@ If the supplied block time is in an unknown, future block the node will return a
 
 **Example**
 
-    echo '{"run":"get_broadcast","from":1491210824)' | ads -w .
+    echo '{"run":"get_broadcast","from":1491210824)' | ads
 
 ### get_log
 
@@ -660,7 +675,7 @@ For some transaction some fields are not available.
 
 **Example**
 
-    echo '{"run":"get_log","from":1491210824}' | ads -w .
+    echo '{"run":"get_log","from":1491210824}' | ads
 
 ### get_me
 
@@ -721,7 +736,7 @@ For some transaction type the meaning of the reported fields (abank, auser, amsi
 
 **Example**
 
-    echo '{"run":"get_transaction","txid":"0001:00000002:0001"}' | ads -w .
+    echo '{"run":"get_transaction","txid":"0001:00000002:0001"}' | ads
 
 ### get_vipkyes
 
@@ -750,7 +765,7 @@ This transaction is not sent to the network, so there is no network fee.
 
 **Example**
 
-    echo '{"run":"get_vipkeys","viphash":"D3FD529F6305F574BA22F3BDF761B4778094CB38958300ACDF21D35BE03BDC4F"}' | ads -w .
+    echo '{"run":"get_vipkeys","viphash":"D3FD529F6305F574BA22F3BDF761B4778094CB38958300ACDF21D35BE03BDC4F"}' | ads
 
 ### get_signatures
 
@@ -780,7 +795,7 @@ The function returns array of signatures.
 
 **Example**
 
-    echo '{"run":"get_signatures","block":"5B2B5B00"}' | ads -w .
+    echo '{"run":"get_signatures","block":"5B2B5B00"}' | ads
 
 ### get_block
 
@@ -833,7 +848,7 @@ No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    echo '{"run":"get_block","block":"5B2B5B00"}' | ads -w .
+    echo '{"run":"get_block","block":"5B2B5B00"}' | ads
 
 ### get_accounts
 
@@ -862,7 +877,7 @@ No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    echo '{"run":"get_accounts","block":"5B2B5B00","node":1}' | ads -w .
+    echo '{"run":"get_accounts","block":"5B2B5B00","node":1}' | ads
 
 ### get_message_list
 
@@ -890,7 +905,7 @@ This transaction is not sent to the network, so there is no network fee.
 
 **Example**
 
-    echo '{"run":"get_message_list","block":"5B2B5B00"}' | ads -w .
+    echo '{"run":"get_message_list","block":"5B2B5B00"}' | ads
 
 ### get_message
 
@@ -935,7 +950,7 @@ This transaction is not sent to the network, so there is no network fee.
 
 **Example**
 
-    echo '{"run":"get_message","block":"5B2B5B00","node":1,"node_msid":2}' | ads -w .
+    echo '{"run":"get_message","block":"5B2B5B00","node":1,"node_msid":2}' | ads
 
 ### retrieve_funds
 
@@ -968,7 +983,7 @@ No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"retrieve_funds","address":"0002-00000001-XXXX"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"retrieve_funds","address":"0002-00000001-XXXX"}') | ads
 
 ### send_again
 
@@ -989,7 +1004,7 @@ Returns the results as expected from the original transaction.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"send_again","data":"05010000000000010000004A3CC9580200020000000000204E0000000000000300000000003075000000000000521B9E6932FD4973EC8364662B898249635C777BB0AA801F7DA5E9423C920EAECC39AD7B519FF6C6D27E43B9B294C0504816CE20735F11E9D8A252CF8A686806"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"send_again","data":"05010000000000010000004A3CC9580200020000000000204E0000000000000300000000003075000000000000521B9E6932FD4973EC8364662B898249635C777BB0AA801F7DA5E9423C920EAECC39AD7B519FF6C6D27E43B9B294C0504816CE20735F11E9D8A252CF8A686806"}') | ads
 
 ### send_one
 
@@ -1024,7 +1039,7 @@ No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"send_one","address":"0003-00000000-XXXX","amount":2.1,"message":"000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"send_one","address":"0003-00000000-XXXX","amount":2.1,"message":"000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F"}') | ads
 
 ### send_many
 
@@ -1057,7 +1072,7 @@ On success returns the local [user account object](#user-account-object).
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"send_many","wires":{"0002-00000000-XXXX":20000.0,"0003-00000000-XXXX":0.003}}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"send_many","wires":{"0002-00000000-XXXX":20000.0,"0003-00000000-XXXX":0.003}}') | ads
 
 ### set_account_status
 
@@ -1086,7 +1101,7 @@ No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"set_account_status","address":"0001-00000000-XXXX","status":"10"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"set_account_status","address":"0001-00000000-XXXX","status":"10"}') | ads
 
 This transaction will set the 2nd and the 4th bit of the destination account status to 1.
 
@@ -1118,7 +1133,7 @@ No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"set_node_status","node":"1","status":"8"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"set_node_status","node":"1","status":"8"}') | ads
 
 This transaction will set the 4th bit of the destination node status to 1.
 
@@ -1149,7 +1164,7 @@ No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"unset_account_status","address":"0001-00000000-XXXX","status":"10"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"unset_account_status","address":"0001-00000000-XXXX","status":"10"}') | ads
 
 This transaction will set the 2nd and the 4th bit of the destination account status to 0.
 
@@ -1181,6 +1196,6 @@ No errors specific to this method are returned by `ads`.
 
 **Example**
 
-    (echo '{"run":"get_me"}'; echo '{"run":"unset_node_status","node":"1","status":"8"}') | ads -w .
+    (echo '{"run":"get_me"}'; echo '{"run":"unset_node_status","node":"1","status":"8"}') | ads
 
 This transaction will set the 4th bit of the destination node status to 0.
