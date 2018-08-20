@@ -18,22 +18,34 @@ A [white paper](docs/Whitepaper.pdf) provides a more detailed description of the
 
 ## Installation
 
-The software is developed for Linux platform. There is no intent to support other platforms. The software was tested on Debian and Ubuntu. To compile the software You need boost and ssl libraries. Check the Makefile if anything else is missing.
+The software is developed for Linux platform. There is no intent to support other platforms. The software was tested on Debian and Ubuntu.
+
+Although compilation from source is available, we suggest to use binaries from Adshares PPA.
+```
+sudo add-apt-repository ppa:adshares/releases -y
+sudo apt-get update -y
+sudo apt-get install ads ads-tools
+```
+
+### Compilation
+
+To compile the software You need boost and ssl libraries. Check the Makefile if anything else is missing.
 
 ```
-sudo apt-get install openssl libboost-all-dev libssl-dev
+sudo apt-get update -y
+sudo apt-get install -y openssl libboost-all-dev libssl-dev
 ```
 
 Start with cloning the git directory.
 
 ```
-git clone https://github.com/EnterpriseServiceChain/esc
+git clone https://github.com/adshares/ads.git
 ```
 
-Before compiling ESC You could check if the ed25519 cryptography software is working correctly and what compile option gives You better speed for Your CPU.
+Before compiling ADS You could check if the ed25519 cryptography software is working correctly and what compile option gives You better speed for Your CPU.
 
 ```
-cd esc/ed25519
+cd ads/external/ed25519
 make -f Makefile.sse2
 ./mytest
 make clean
@@ -59,15 +71,20 @@ OPEN: 14017.216/s [0.856MiB/s]
 BATC: 30312.243/s [1.850MiB/s]
 ```
 
-Keep the compiled object files in the directory and compile ESC.
+Keep the compiled object files in the directory and compile ADS.
 
 ```
-cd ..
-make
+cd ../..
+mkdir build
+cd build
+cmake -DCMAKE_PROJECT_CONFIG=ads ../src/
+make -j `nproc` ads adsd install
 ```
 
-The default Makefile contains the DEBUG option. If You want to run production speed tests, then compile against Makefile.ndebug. The compilation should finish in few seconds.
-
+The default build is for production. If You want to compile DEBUG version, add `-DCMAKE_BUILD_TYPE=DEBUG` option to `cmake` command.
+```
+cmake -DCMAKE_BUILD_TYPE=DEBUG -DCMAKE_PROJECT_CONFIG=ads ../src/
+```
 When compiling, the compiler will detect if You have a recent kernel that supports the "FALLOC_FL_COLLAPSE_RANGE" option for fallocate(). This option is used to remove old (first) pages from log files and works only on ext4 file systems. If You don't have a recent kernel or run the software on a different file system, then user log files will not be purged (will grow forever). We will consider adding support for this case in the future.
 
 ## Setting up a local test net
