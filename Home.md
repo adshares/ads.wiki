@@ -1,9 +1,9 @@
-# Enterprise Service Chain
+# The ADS Blockchain
 
-Enterprise Service Chain (ESCd) is a block chain based software tool facilitating high
- volumes of simple transactions that, in most cases, send tokens between accounts as in other crypto currencies. The name is derived from the concept of the Enterprise Service Bus in which a crypto currency is used as the protocol of communication.
+The ADS Blockchain is a fork of the Enterprise Service Chain ([ESC](https://github.com/EnterpriseServiceChain/esc)), a blockchain software technology capable of facilitating high volumes of simple transactions which, similarly to other cryptocurrencies, allows sending tokens between user accounts.
+ESC derives its name from the concept of the Enterprise Service Bus, where a cryptocurrency is used as the communication protocol.
 
-The main features of the Enterprise Service Chain can be summarized as follows:
+The main features of the ADS Blockchain can be summarized as follows:
 -	Delegated Proof of Stake as block consensus mechanism to reduce network maintenance costs
 -	Small account and transaction identifiers, reduced transaction set and parallel processing of transactions to facilitate high transaction volumes (>100kHz one-one transactions, >1MHz one-many transactions)
 -	Nodes are heavily penalized for double spends so most transactions can be trusted almost instantly
@@ -14,11 +14,7 @@ The main features of the Enterprise Service Chain can be summarized as follows:
 
 ## Details
 
-A [white paper](docs/Whitepaper.pdf) provides a more detailed description of the concept of the Enterprise Service Chain.
-
-## Current status
-
-The software is currently an academic proof of concept. It does not have a user-friendly class structure. It lacks comments. It has small bugs. It has a long ToDo list, but it can be deployed and tested. An instruction for the deployment will be provided shortly.
+A [white paper](docs/Whitepaper.pdf) provides a more detailed description of the concept of the Enterprise Service Chain which is foundation of the ADS Blockchain.
 
 ## Installation
 
