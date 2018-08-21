@@ -53,7 +53,7 @@ make
 ./mytest
 ```
 
-I our case compiling for sse2 reduces the speed of batch signature verifications by over 30% (it is not the case on AWS). The results of the 2 runs are shown below. The line stating with "BATC" reports number of signature verifications per second. Compiling against the regular Makefile (`make`) generates a code that can perform over 30k signature verifications per second.
+In our case compiling for sse2 reduces the speed of batch signature verifications by over 30% (it is not the case on AWS). The results of the 2 runs are shown below. The line stating with "BATC" reports number of signature verifications per second. Compiling against the regular Makefile (`make`) generates a code that can perform over 30k signature verifications per second.
 
 ```
 START
@@ -87,34 +87,39 @@ cmake -DCMAKE_BUILD_TYPE=DEBUG -DCMAKE_PROJECT_CONFIG=ads ../src/
 ```
 When compiling, the compiler will detect if You have a recent kernel that supports the "FALLOC_FL_COLLAPSE_RANGE" option for fallocate(). This option is used to remove old (first) pages from log files and works only on ext4 file systems. If You don't have a recent kernel or run the software on a different file system, then user log files will not be purged (will grow forever). We will consider adding support for this case in the future.
 
+Check if `ads` and `adsd` are installed properly.
+
+```
+ads -v
+adsd -v
+```
+
+Both commands should return version.
+
 ## Setting up a local test net
 
-Create a directory for Your first node and the first user and create links to executables for convenience.
+Create a directory for Your first node and the first user, and create link to key generator for convenience.
 
 ```
 mkdir /tmp/node1
-ln -s $PWD/esc /tmp/node1/esc
 mkdir /tmp/user0
-ln -s $PWD/esc /tmp/user0/esc
-ln -s $PWD/ed25519/key  /tmp/user0/key
-cd /tmp/node1/
+ln -s `pwd`/external/ed25519/key /tmp/user0/key
 ```
 
 To start the first node enter
 
 ```
-mkdir ../node1
-cd ../node1
+cd /tmp/node1
 echo 'svid=1' > options.cfg
 echo 'offi=9091' >> options.cfg
 echo 'port=8091' >> options.cfg
-./escd --init 1
+adsd --init 1 -w .
 ```
 
-The program will detect that it is in an empty directory and will create an initial setup with a single node and an administrator account for the node. The current version is compiled with temporary development setting with a much shorter block period (32s, defined in default.hpp). Keep the node running for at least 1 block period to initialize the block-chain correctly. You can stop a node by typing a dot (".") followed by enter. Currently, killing the node with a signal (^C) may destroy the database files. You can continue with the same block-chain by running the code again with the '--init 1' switch.
+The program will detect that it is in an empty directory and will create an initial setup with a single node and an administrator account for the node. You can stop a node by [Ctrl-C]. You can continue with the same block-chain by running the code again with the '--init 1' switch.
 
 ```
-./escd --init 1
+adsd --init 1 -w .
 ```
 
 The first node will start with the default node secret key stored in key/key.txt . The secret key to the admin account is the same. Secret keys can be created by running the key executable with a selected brain-key-string (ed25519/key "brain-key-string"). Both keys can be changed later. In production the node key and the admin key should differ for security reasons.
@@ -134,57 +139,60 @@ echo 'secret=14B183205CA661F589AD83809952A692DFA48F5D490B10FD120DA7BF10F2F4A0' >
 chmod go-r settings.cfg
 ```
 
-This is the account address of our user 0001-00000000-XXXX. Last 4 characters should be hex characters defining the checksum. If 'XXXX' is provided the checksum is not tested. Let's try to connect to the node and get the current status of our user.
+This is the account address of our user 0001-00000000-XXXX. Last 4 characters should be hex characters defining the checksum. They are optional and string 'XXXX' can be provided instead. Let's try to connect to the node and get the current status of our user.
 
 ```
-echo '{"run":"get_me"}' | ./esc 2>err.txt
+echo '{"run":"get_me"}' | ads -w . 2>err.txt
 ```
 
 This command should list the current status of the user. We should get something like this:
 
 ```
 {
+    "current_block_time": "1534837760",
+    "previous_block_time": "1534837248",
     "tx": {
-        "data": "1001000000000001000000000045975E5960A14655AC8341861CECEAB040054058CC3EF62708565B75C4173FB80D60BD74D7DFCFE3EC3C441A95B48D703E6578BFBC161AF3CC1A0F118B32D278336C5704",
-        "account_msid": "0"
+        "data": "100100000000000100000000007AC47B5B",
+        "signature": "CEC32B3484794BDBA19252C67C13F24600AEB0DF951E668BFB6DC5BAF7A9EAA2CA81C46F7DEA15BB4712EC06B6A190316628D46BB284EEDBAF7A09C13CDA780B",
+        "time": "1534837882"
     },
     "account": {
         "address": "0001-00000000-9B6F",
         "node": "1",
         "id": "0",
         "msid": "1",
-        "time": "1499368832",
-        "date": "2017-07-06 21:20:32",
+        "time": "1534837248",
+        "date": "2018-08-21 09:40:48",
         "status": "0",
-        "paired_node": "1",
+        "paired_node": "0",
         "paired_id": "0",
-        "local_change": "1499368832",
-        "remote_change": "1499371296",
-        "balance": "4611617760.726175776",
+        "local_change": "1534837248",
+        "remote_change": "1534837248",
+        "balance": "38758205.99999999000",
         "public_key": "7D21F4EE7DE72EEDDC2EBFFEC5E7F33F140A975A629EE312075BB04610A9CFFF",
-        "hash": "000000000100FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+        "hash": "7FBDB0D6A217E5808B33363D13FC0B8E119EDAC625EA278197961B7DA429F5A5"
     },
     "network_account": {
         "address": "0001-00000000-9B6F",
         "node": "1",
         "id": "0",
         "msid": "1",
-        "time": "1499368832",
-        "date": "2017-07-06 21:20:32",
+        "time": "1534837248",
+        "date": "2018-08-21 09:40:48",
         "status": "0",
-        "paired_node": "1",
+        "paired_node": "0",
         "paired_id": "0",
-        "local_change": "1499368832",
-        "remote_change": "1499371296",
-        "balance": "4611617760.726175776",
+        "local_change": "1534837248",
+        "remote_change": "1534837248",
+        "balance": "38758205.99999999000",
         "public_key": "7D21F4EE7DE72EEDDC2EBFFEC5E7F33F140A975A629EE312075BB04610A9CFFF",
-        "hash": "000000000100FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+        "hash": "7FBDB0D6A217E5808B33363D13FC0B8E119EDAC625EA278197961B7DA429F5A5",
         "checksum": "true"
     }
 }
 ```
 
-No standard output means the connection failed. You can try to examine err.txt for some clues. Correct standard output show the correct account number for the admin of the first node, which is "0001-00000000-9B6F" (the checksum is 9B6F).
+No standard output means the connection failed. You can try to examine the err.txt file for some clues. Correct standard output show the correct account number for the admin of the first node, which is "0001-00000000-9B6F" (the checksum is 9B6F).
 Now let's change our secret key and create a new account with a new key. First let's generate 2 keys.
 
 ```
@@ -210,12 +218,10 @@ SG: ED8479C0EDA3BB02B5B355E05F66F8161811F5AD9AE9473AA91E2DA32457EAB850BC6A04D6D4
 The secret keys are printed in the lines starting with "SK:". The line starting with "SG:" contains the signature of an empty phrase signed with the secret key. This signature is uses as checksum when creating a new account. Let's change the key for the admin account now:
 
 ```
-(echo '{"run":"get_me"}'; echo '{"run":"change_account_key",
-"pkey":"D69BCCF69C2D0F6CED025A05FA7F3BA687D1603AC1C8D9752209AC2BBF2C4D17",
-"signature
-":"7A1CA8AF3246222C2E06D2ADE525A693FD81A2683B8A8788C32B7763DF6037A5DF3105B92FEF398AF1CDE0B92F18FE68DEF301E4BF7DB0ABC0AEA6BE24969006"}') | ./esc
+(echo '{"run":"get_me"}';echo '{"run":"change_account_key","public_key":"D69BCCF69C2D0F6CED025A05FA7F3BA687D1603AC1C8D9752209AC2BBF2C4D17","confirm":"7A1CA8AF3246222C2E06D2ADE525A693FD81A2683B8A8788C32B7763DF6037A5DF3105B92FEF398AF1CDE0B92F18FE68DEF301E4BF7DB0ABC0AEA6BE24969006"}') | ads -w.
 ```
 
+In response should be `PKEY changed` result.
 After this the admin needs a new secret key to connect to its account, so let's fix the settings.txt file.
 
 ```
@@ -228,37 +234,37 @@ echo 'secret= FF767FC8FAF9CFA8D2C3BD193663E8B8CAC85005AD56E085FAB179B52BD88DD6' 
 And confirm that we can connect again with the new key.
 
 ```
-echo '{"run":"get_me"}' | ./esc 2>err.txt
+echo '{"run":"get_me"}' | ads -w . 2>err.txt
 ```
 
 The output should indicate that our transaction id was incremented and is now equal 2 ("msid": "2",). Let's now create the second user.
 
 ```
-(echo '{"run":"get_me"}'; echo '{"run":"create_account","node":"0001"}') | ./esc
+(echo '{"run":"get_me"}'; echo '{"run":"create_account"}') | ads -w .
 ```
 
 The new user is managed by our node so the creation process will be fast and the node will report the new account number for the local user in the paired_id field ("paired_id": "1"). Let's read the status of the new user account.
 
 ```
-echo '{"run":"get_account","address":"0001-00000001-XXXX"}' | ./esc
+echo '{"run":"get_account","address":"0001-00000001-XXXX"}' | ads -w .
 ```
 
 We should see that the correct new account address is "0001-00000001-8B4E". The balance of the new user is too small to make any transactions so let's send him some funds.
 
 ```
-(echo '{"run":"get_me"}'; echo '{"run":"send_one","address":"0001-00000001-8B4E","amount":0.1,"message":"000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F"}') | ./esc
+(echo '{"run":"get_me"}'; echo '{"run":"send_one","address":"0001-00000001-8B4E","amount":0.1,"message":"000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F"}') | ads -w .
 ```
 
-The new balance shold be 0.362144000
+The new balance should be 0.10020000000
 
 ```
-echo '{"run":"get_account","address":"0001-00000001-8B4E"}' | ./esc 2>/dev/null | grep balance
+echo '{"run":"get_account","address":"0001-00000001-8B4E"}' | ads -w . 2>/dev/null | grep balance
 ```
 
 Let's change the public key of the new user by connecting as the new user with the current coppied key. Do not forget to use the "--address 0001-00000001-8B4E" here, otherwise You will change Your own public key. In normal cases You don't know the corresponding secret key so You will loose Your account. 
 
 ```
-(echo '{"run":"get_me"}'; echo '{"run":"change_account_key","pkey":"C9965A1417F52B22514559B7608E4E2C1238FCA3602382C535D42D1759A2F196","signature":"ED8479C0EDA3BB02B5B355E05F66F8161811F5AD9AE9473AA91E2DA32457EAB850BC6A04D6D4D5DDFAB4B192D2516D266A38CEA4251B16ABA1DF1B91558A4A05"}' )  | ./esc  --address 0001-00000001-8B4E
+(echo '{"run":"get_me"}'; echo '{"run":"change_account_key","public_key":"C9965A1417F52B22514559B7608E4E2C1238FCA3602382C535D42D1759A2F196","confirm":"ED8479C0EDA3BB02B5B355E05F66F8161811F5AD9AE9473AA91E2DA32457EAB850BC6A04D6D4D5DDFAB4B192D2516D266A38CEA4251B16ABA1DF1B91558A4A05"}' ) | ads -w . --address 0001-00000001-8B4E
 ```
 
 The output should indicate that the public key was changed.
@@ -272,20 +278,21 @@ echo 'host=127.0.0.1' >> settings.cfg
 echo 'address=0001-00000001-8B4E ' >> settings.cfg
 echo 'secret= 5BF11F5D0130EC994F04B6C5321566A853B7393C33F12E162A6D765ADCCCB45C ' >> settings.cfg
 chmod go-r settings.cfg
-echo '{"run":"get_me"}' | ../user0/esc
+echo '{"run":"get_me"}' | ads -w .
 ```
 
 The output should indicate that You have successfully connected to the node as user "0001-00000001-8B4E". You don't have enough funds to create a new node. User0 will help You.
 
 ```
 cd ../user0
-(echo '{"run":"get_me"}'; echo '{"run":"send_one","address":"0001-00000001-8B4E","amount":70.0,"message":"000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F"}') | ./esc
+(echo '{"run":"get_me"}'; echo '{"run":"send_one","address":"0001-00000001-8B4E","amount":10000,"message":"000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F"}') | ads -w .
 ```
 
 Let's now try to create a new node. The new node will get the public key of the requesting user.
 
 ```
-(echo '{"run":"get_me"}'; echo '{"run":"create_node"}') | ../user0/esc
+cd ../user1
+(echo '{"run":"get_me"}'; echo '{"run":"create_node"}') | ads -w .
 ```
 
 It will take at least 1 block time for the network to create a new node. You can examine the log of the first node. Before block creation the node should show now info about 3 nodes (the first one is the unused node number 0). You should see lines like these
@@ -314,24 +321,17 @@ echo '5BF11F5D0130EC994F04B6C5321566A853B7393C33F12E162A6D765ADCCCB45C' > key/ke
 chmod go-r key/key.txt
 ```
 
-The configuration file (options.txt) indicates an initial peer address that we want to start syncing from. To connect to the network we also need a recent network topology file that already includes our new node. This file can be found in a recent block directory of the running node (and all nodes on the network). The blocks are in ../node1/blk/xxx/xxxxx. The block numbers correspond to unix time. Let's take a servers.txt file from ../node1/blk/595/EA9C0/ .
-
-```
-cp ../node1/blk/595/EA9C0/servers.txt ./
-```
-
+The configuration file (options.txt) indicates an initial peer address that we want to start syncing from.
 Now we should be able to connect the new node to the network.
 
 ```
-../node1/escd -m 1 -f 1
+adsd -f 1 -w .
 ```
 
-The connection should be established shortly. You can stop the node again by pressing '.' and enter. The -m switch indicates that we need only 1 signature to trust the blocks (we have only 1 node). The -f switch indicates that we want to start from the current status of the block-chain. After stopping the second node, we should start it again without the -f option to load the missing blocks.
+The connection should be established shortly. You can stop the node again by [Ctrl-C]. The -f switch indicates that we want to start from the current status of the blockchain. After stopping the second node, we should start it again without the -f option to load the missing blocks.
 
 ```
-../node1/escd -m 1
+adsd -w .
 ```
 
 Connecting more nodes can be done iteratively . The nodes broadcast their IPs and ports on the network so there is no need to provide many peers in the options.cfg file.
-
-Please remember that the current version is just a proof of concept. We will create a production version of the block-chain in the coming months.
