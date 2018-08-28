@@ -52,6 +52,7 @@ Second is needed for clients' connections.
 Open both ports.
 
 ```
+sudo apt-get install -y ufw
 sudo ufw allow 6510,6511/tcp
 ```
 
