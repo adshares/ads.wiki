@@ -1109,7 +1109,11 @@ This transaction will set the 2nd and the 4th bit of the destination account sta
 
 Set status bits of a node.
 The node status bits can be changed by the administrator of the node or by the administrator of a VIP node.
-First 3 bits are reserved and can not be changed using this transaction.
+First 3 bits are reserved and can not be changed using this transaction:
+- 1st bit – node is deleted
+- 2nd bit – node belongs to the vip group
+- 3rd bit – node has most funds in network
+
 The administrator of a node can change bits 4-16 of the status of the managed node.
 VIP node administrators can change bits 17-24 of any node.
 The last 8 bits of any node can be changed only if more than 50% of the VIP node administrators send the node status change transaction in one block. The 50% minimum is required for any of the last 8 bits.
@@ -1172,7 +1176,11 @@ This transaction will set the 2nd and the 4th bit of the destination account sta
 
 Unset status bits of a node.
 The node status bits can be changed by the administrator of the node or by the administrator of a VIP node.
-First 3 bits are reserved and can not be changed using this transaction.
+First 3 bits are reserved and can not be changed using this transaction:
+- 1st bit – node is deleted
+- 2nd bit – node belongs to the vip group
+- 3rd bit – node has most funds in network
+
 The administrator of a node can change bits 4-16 of the status of the managed node.
 VIP node administrators can change bits 17-24 of any node.
 The last 8 bits of any node can be changed only if more than 50% of the VIP node administrators send the node status change transaction in one block. The 50% minimum is required for any of the last 8 bits.
