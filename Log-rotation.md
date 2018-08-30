@@ -20,7 +20,7 @@ You need to create a configuruation file.
 
 File contents:
 ```
-/home/ads/.adsd/*.log {
+"/home/ads/.adsd/*.log" {
     daily
     weekly
     size 25M
