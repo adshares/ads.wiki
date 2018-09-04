@@ -16,7 +16,7 @@ https://operator.e11.click/blockexplorer
 
 It can take a while (max 15 min.) to register your new account in blockexplorer. Please note if the `Id` and `Public Key` are correct. It should look like this example:
 
-//TODO add image
+![blockexplorer account check](https://raw.githubusercontent.com/wiki/adshares/ads/blockexplorer_account_check.png)
 
 ## Burn your tokens
 
