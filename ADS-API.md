@@ -291,10 +291,14 @@ Remote account creation requests are expensive and the success of the process de
 The result of the process will be stored in my log kept by my node.
 The logs need to be examined to extract the new account id created by the remote node.
 In both cases (local and remote) the new account will have the same public key as the original account.
+By default created account has the same key as user who requested operation. It can be changed with passing new public key and signature of empty string.
 
 **Parameters**
 
 * `node` node id in decimal format [optional]
+* to set account key [optional] two parameters are needed:
+  * `public_key` public key of account
+  * `confirm` empty string signed with secret key
 
 **Fees**
 
@@ -324,6 +328,7 @@ No errors specific to this method are returned by `ads`.
 
     (echo '{"run":"get_me"}'; echo '{"run":"create_account"}') | ads
     (echo '{"run":"get_me"}'; echo '{"run":"create_account","node":"16"}') | ads
+    (echo '{"run":"get_me"}'; echo '{"run":"create_account","public_key":"D69BCCF69C2D0F6CED025A05FA7F3BA687D1603AC1C8D9752209AC2BBF2C4D17", "confirm":"7A1CA8AF3246222C2E06D2ADE525A693FD81A2683B8A8788C32B7763DF6037A5DF3105B92FEF398AF1CDE0B92F18FE68DEF301E4BF7DB0ABC0AEA6BE24969006"}') | ads
 
 ### create_node
 
