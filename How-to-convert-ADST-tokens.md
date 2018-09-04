@@ -6,7 +6,7 @@ First off all you have to generate secret (`SK`) and public (`PK`) keys. You can
 
 Next write a message on our telegram channel https://t.me/adshares and ask for an account. Remember that you should never give your secret key (`SK`). Public key (`PK`) and a signature of a empty string (`SG`) is enough to create an account. 
 
-https://github.com/adshares/ads/wiki/How-to-create-an-account
+https://github.com/adshares/ads/wiki/ADS-API#create_account
 
 ### Check your account
 
