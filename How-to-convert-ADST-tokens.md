@@ -26,7 +26,7 @@ https://conversion.adshares.net/
 
 ## Enjoy brand new ADS coins
 
-Every conversion is checked manually, so it can take about 24 hours. You can check status here: 
+Every conversion is checked manually, so it can take up to 24 hours. You can check status here: 
 
 https://conversion.adshares.net/status
 
