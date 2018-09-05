@@ -147,7 +147,7 @@ Wire transfer transactions have a variable fee proportional to the transferred a
 |`TXS_SBS_FEE`      <a name="def-txs-sbs-fee"></a>| 10,000,000 | set bank status bits fee
 |`TXS_UUS_FEE`      <a name="def-txs-uus-fee"></a>| 10,000,000 | unset user status bits fee
 |`TXS_UBS_FEE`      <a name="def-txs-ubs-fee"></a>| 10,000,000 | unset bank status bits fee
-|`TXS_SAV_FEE`      <a name="def-txs-sav-fee"></a>| 10,000,000 | request account status confirmation in chain fee
+|`TXS_SAV_FEE`      <a name="def-txs-sav-fee"></a>| 10,000,000 | record account status in chain fee
 |`TXS_BNK_FEE`      <a name="def-txs-bnk-fee"></a>| 100,000,000,000,000 (=1000&nbsp;ADS) | create new bank fee
 |`TXS_BKY_FEE`      <a name="def-txs-bky-fee"></a>| 10,000,000,000 (=0.1&nbsp;ADS) | change bank key fee
 |`BANK_USER_FEE(x)` <a name="def-bank-user-fee"></a>| (60,000,000/year =&nbsp;0.0006&nbsp;ADS/year) * x | bank user fee, charged every block, x is a number of users created in a bank
@@ -183,6 +183,7 @@ name | description
 [get_accounts](#get_accounts) | get account of a node
 [get_message_list](#get_message_list) | get list of messages in a block
 [get_message](#get_message) | get message in a block
+[log_account](#log_account) | record account state in network
 [retrieve_funds](#retrieve_funds) | retrieve funds from a remote node
 [send_again](#send_again) | resend a transaction
 [send_one](#send_one) | send payment to one destination
@@ -956,6 +957,33 @@ This transaction is not sent to the network, so there is no network fee.
 **Example**
 
     echo '{"run":"get_message","block":"5B2B5B00","node":1,"node_msid":2}' | ads
+
+
+### log_account
+
+Record account state in network.
+Account data from moment of executing transaction can be read like every other transaction by `tx.id`.
+
+**Parameters**
+
+This function takes no parameters.
+
+**Fees**
+
+`fee` = [`TXS_SAV_FEE`](#def-txs-sav-fee)
+
+**Returns**
+
+On success returns the local [user account object](#user-account-object).
+
+**Errors**
+
+No errors specific to this method are returned by `ads`.
+
+**Example**
+
+    (echo '{"run":"get_me"}';echo '{"run":"log_account"}') | ads
+
 
 ### retrieve_funds
 
