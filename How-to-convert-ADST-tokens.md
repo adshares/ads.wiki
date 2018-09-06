@@ -14,7 +14,7 @@ After you get your account address, you should check it. Just type it in a searc
 
 https://operator.e11.click/blockexplorer
 
-It can take a while (max 15 min.) to register your new account in blockexplorer. Please note if the `Id` and `Public Key` are correct. It should look like this example:
+It can take a while (max 15 min.) to register your new account in blockexplorer. Please note if the `Id` and `Public Key` are correct.
 
 ![blockexplorer account check](https://raw.githubusercontent.com/wiki/adshares/ads/blockexplorer_account_check.png)
 
