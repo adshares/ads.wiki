@@ -1,4 +1,4 @@
-## Generating public keys
+## Generate public keys
 
 First off all you have to generate secret (`SK`) and public (`PK`) keys. You can do this by using our online tool: https://conversion.adshares.net/key or linux command line tool: https://github.com/adshares/ads/wiki/How-to-generate-ADS-keys
 
