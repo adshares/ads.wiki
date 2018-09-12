@@ -240,7 +240,7 @@ The signature is not verified by `adsd`.
 
 **Returns**
 
-On success returns the updated local [user account object](#user-account-object).
+On success returns JSON response with field `result` equal `PKEY changed`.
 
 **Errors**
 
