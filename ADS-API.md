@@ -433,10 +433,10 @@ The repository will grow approximately only by 32 bytes with every new block and
 
 **Parameters**
 
-* `from` first block time in seconds since epoch as decimal number [optional].
+* `from` first block time in seconds since epoch as hexadecimal string [optional].
 If parameter is missing `ads` will request the download starting after the last locally stored block header.
 If local block header repository is empty 0 will be passed to the node and the node will set this parameter to the time of the first block it knows.
-* `to` block time of the last block to download, in seconds since epoch as decimal number [optional].
+* `to` block time of the last block to download, in seconds since epoch as hexadecimal string [optional].
 If parameter is missing the node will send all blocks from the starting block until the last known block on the network.
 In a single request the node will only return a range of blocks for which the set of VIP keys did not change.
 A second request (transaction call) is needed to download the subsequent range of blocks.
@@ -481,7 +481,7 @@ In case of error local block archive (block headers) will not be updated.
 
 **Example**
 
-    echo '{"run":"get_blocks","from":0,"to":0}' | ads
+    echo '{"run":"get_blocks"}' | ads
 
 ### get_broadcast
 
@@ -498,7 +498,7 @@ If the downloaded log file is from an uncompleted block the log file will not be
 
 **Parameters**
 
-* `from` block time in seconds since epoch as decimal number [optional].
+* `from` block time in seconds since epoch as hexadecimal string [optional].
 If block time is not provided (is equal zero) the node will return the log file from the last committed block.
 It is expected that this log file will not change in the future on this node, unless the node will resync the block again.
 
@@ -544,7 +544,7 @@ If the supplied block time is in an unknown, future block the node will return a
 
 **Example**
 
-    echo '{"run":"get_broadcast","from":1491210824)' | ads
+    echo '{"run":"get_broadcast", "from":"5B9BC820")' | ads
 
 ### get_log
 
