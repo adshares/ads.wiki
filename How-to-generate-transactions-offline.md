@@ -1,5 +1,3 @@
-# Preparing transactions "offline"
-
 ## Abstract
 
 The ADS block chain allows users to prepare transactions and execute them later.
