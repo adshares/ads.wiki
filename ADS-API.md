@@ -392,16 +392,16 @@ No errors specific to this method are returned.
 
 ### get_account
 
-get account info by address.
+Get account data by address.
 
 **Parameters**
 
-* `address` account id in the standard format "NNNN-UUUUUUUU-XXXX" [optional].
-"NNNN" indicates the node id (4 hexadecimal characters).
-"UUUUUUUU" is the id of the user account (8 hexadecimal characters).
-"XXXX" is the account address checksum (4 hexadecimal characters). If the checksum is not known the string "XXXX" can be used.
+* `address` account address in the standard format "NNNN-UUUUUUUU-XXXX" [optional]:
+  - "NNNN" indicates the node id (4 hexadecimal characters).
+  - "UUUUUUUU" is the id of the user account (8 hexadecimal characters).
+  - "XXXX" is the account address checksum (4 hexadecimal characters). If the checksum is not known the string "XXXX" can be used.
 
-If account address is not provided, my account is returned.
+If account address is not provided, data for current account is returned.
 
 **Fees**
 
