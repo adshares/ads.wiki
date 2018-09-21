@@ -43,6 +43,87 @@ Below is presented more convenient usage with stdout pipe.
 echo '{"run":"get_me"}' | ads
 ```
 
+Dry-run option `--dry-run` [`-d`] causes that transaction will not be sent to network.
+Dry-run is turned off by default (value equal 0). Value of 1 turns dry-run on.
+Please, note that function which read network status are not affected by this options.
+
+#### Dry-run example
+
+Below is example usage of dry-run. 
+Function `broadcast` allows send message up to 32,000 bytes.
+Compare output with and without dry-run.
+Meaning of msid and hash option will be explained in next paragraph.
+
+Dry-run is on, command line parameter `--dry-run=1` is added.
+Transaction will not be sent.
+```
+echo '{"run":"broadcast", "message":"01020304"}' | ads -w . --msid=1 --hash=0671C3CF5044009E66AC8BE5896A28F967578F86BB956A3B5804AA5A3A6735A7 --dry-run=1
+```
+```
+{
+    "current_block_time": "1537527584",
+    "previous_block_time": "1537527552",
+    "tx": {
+        "data": "030100000000000100000031CFA45B040001020304",
+        "signature": "673EF843E69158B53FF7483101C79B9E0EC4B01F6FD58E758F596E05E01728620FB992D4668C4A4DFF2E03F9C7D0CB5FE766A5170DE52FE20BE0492062A10E07",
+        "time": "1537527601",
+        "account_msid": "1",
+        "account_hashin": "0671C3CF5044009E66AC8BE5896A28F967578F86BB956A3B5804AA5A3A6735A7",
+        "account_hashout": "D978D6996671E88E9121433B113F36107C0C8BD0E9644035616CAA7EB0C928C3",
+        "deduct": "0.00000010000",
+        "fee": "0.00000010000"
+    }
+}
+```
+
+Dry-run is off, command line parameter `--dry-run` is omitted.
+Transaction will be sent.
+```
+echo '{"run":"broadcast", "message":"01020304"}' | ads -w . --msid=1 --hash=0671C3CF5044009E66AC8BE5896A28F967578F86BB956A3B5804AA5A3A6735A7
+```
+```
+{
+    "current_block_time": "1537527616",
+    "previous_block_time": "1537527584",
+    "tx": {
+        "data": "030100000000000100000044CFA45B040001020304",
+        "signature": "E55B82E15F7F5A37BA2F83BF9D987F00A87F6116754F52F9A64527C7EB2224E2B6DFC1A0FF8F2CF5BDBA37958ACEFFF9B82D855B2ECB2C785E8CEF08FDA33802",
+        "time": "1537527620",
+        "account_msid": "1",
+        "account_hashin": "0671C3CF5044009E66AC8BE5896A28F967578F86BB956A3B5804AA5A3A6735A7",
+        "account_hashout": "5D23B4EFD69D255A5F8463AC9ED47739DF3C4AE70FAD35BAEDCAF212442E53F0",
+        "deduct": "0.00000010000",
+        "fee": "0.00000010000",
+        "node_msid": "4",
+        "node_mpos": "1",
+        "id": "0001:00000004:0001"
+    },
+    "account": {
+        "address": "0001-00000000-9B6F",
+        "node": "1",
+        "id": "0",
+        "msid": "2",
+        "time": "1537527620",
+        "date": "2018-09-21 13:00:20",
+        "status": "0",
+        "paired_node": "0",
+        "paired_id": "0",
+        "local_change": "1537527616",
+        "remote_change": "1537527584",
+        "balance": "8612934.66646612606",
+        "public_key": "A9C0D972D8AAB73805EC4A28291E052E3B5FAFE0ADC9D724917054E5E2690363",
+        "hash": "5D23B4EFD69D255A5F8463AC9ED47739DF3C4AE70FAD35BAEDCAF212442E53F0"
+    }
+}
+```
+
+When dry-run is not active transaction is sent to network.
+In this case reponse has additional fields.
+The most important elements are:
+- `tx.id` - id of transaction assigned by node, which means that node accepted transaction
+- `account` object - current state of account, which created transaction
+
+
 ### Blockchain network account
 
 ADS account will be treat as transaction issuer and will be charged for executing transaction.
@@ -83,7 +164,7 @@ Transfer can be written as `send_one` transaction. All transaction types are lis
 
 Option `is-dry-run=1` should be used to get transaction signature without executing it.
 Also `msid` and `hash` should be provided.
-Following command assumes that secret key is stored in `settings.cfg` file inside working directory, so it does not need to provided explicitly.
+Following command assumes that secret key is stored in `settings.cfg` file inside working directory, so it does not need to be provided explicitly.
 ```
 echo '{"run":"send_one", "amount":"120", "address":"0002-00000001-659C"}' | ads --dry-run=1 --msid=1 --hash=81900B3D4A4470946CE6A183BE20B4B8D620CF0E99C94EB06841713F008783E9
 ```
