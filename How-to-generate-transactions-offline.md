@@ -118,7 +118,7 @@ echo '{"run":"broadcast", "message":"01020304"}' | ads -w . --msid=1 --hash=0671
 ```
 
 When dry-run is not active transaction is sent to network.
-In this case reponse has additional fields.
+In this case response has additional fields.
 The most important elements are:
 - `tx.id` - id of transaction assigned by node, which means that node accepted transaction
 - `account` object - current state of account, which created transaction
@@ -231,6 +231,13 @@ Below is the response.
 }
 ```
 Please, note that `tx.data` and `tx.signature` are the same as given, `account.msid` and `account.hash` are the same as read from _dry-run_ response.
+
+## Generating transaction batches
+
+Transaction can be created in batches.
+The most important thing to remember is not to change transaction order.
+Transactions for particular account must be executed in the same order as they were signed.
+It is result of fact that each transaction signature is generated using hash and incremented msid of previous transaction.
 
 [ADS project page]: https://github.com/adshares/ads
 [ADS-API]: https://github.com/adshares/ads/wiki/ADS-API#methods
