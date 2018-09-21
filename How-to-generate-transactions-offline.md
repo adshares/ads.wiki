@@ -10,7 +10,7 @@ This flow is widely used by exchanges, because secret key does not have to be tr
 
 Creating transaction requires the ADS wallet program `ads`.
 Below are excerpts from the ADS documentation.
-Installation and usage are described in details on [ADS project page](https://github.com/adshares/ads).
+Installation and usage are described in details on [ADS project page].
 
 #### Installation
 
@@ -61,9 +61,10 @@ Secret key, msid, and hash are required to sign transaction.
 Both msid and hash are public.
 They are changing after each transaction.
 They can be read from:
-- block explorer
+- [block explorer]: node -> account -> account details
 - response of `get_account` function (https://github.com/adshares/ads/wiki/ADS-API#get_account)
 - previous transaction
+
 
 #### IP address and port of node
 
@@ -75,7 +76,7 @@ Each transaction must be signed before executing.
 Usually sign and execute operations are done together, but this article describes different approach as mentioned in abstract.
 
 Assume that money transfer of 120 ADS should be sent to account 0002-00000001-659C.
-Transfer can be written as `send_one` transaction. All transaction types are listed on [ADS-API](https://github.com/adshares/ads/wiki/ADS-API#methods) page.
+Transfer can be written as `send_one` transaction. All transaction types are listed on [ADS-API] page.
 ```
 {"run":"send_one", "amount":"120", "address":"0002-00000001-659C"}
 ```
@@ -149,3 +150,7 @@ Below is the response.
 }
 ```
 Please, note that `tx.data` and `tx.signature` are the same as given, `account.msid` and `account.hash` are the same as read from _dry-run_ response.
+
+[ADS project page]: https://github.com/adshares/ads
+[ADS-API]: https://github.com/adshares/ads/wiki/ADS-API#methods
+[block explorer]: https://operator.adshares.net/blockexplorer
