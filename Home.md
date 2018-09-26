@@ -33,7 +33,7 @@ To compile the software You need boost and ssl libraries. Check the Makefile if 
 
 ```
 sudo apt-get update -y
-sudo apt-get install -y openssl libboost-all-dev libssl-dev
+sudo apt-get install -y openssl libboost-all-dev libssl-dev cmake
 ```
 
 Start with cloning the git directory.
