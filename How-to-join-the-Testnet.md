@@ -33,11 +33,11 @@ In table below are listed initial nodes.
 |0004|t04.e11.click|6511|http://operator4.e11.click/|
 |0005|t05.e11.click|6511|http://operator5.e11.click/|
 
-[Block explorer]( https://operator1.e11.click/blockexplorer) for TestNet is also available.
+[Block explorer]( https://operator1.e11.click/blockexplorer) for Testnet is also available.
 
 ## Create account
 
-Account in ADS Testnet can be created automatically using [Twitter](https://twitter.com). Simply, tweet a message containing hashtag [#adsTestNet](https://twitter.com/hashtag/adsTestnet), Your public key (PK), and signature (SG). Don’t forget to mention [@adsharesNet](https://twitter.com/adsharesNet).
+Account in ADS Testnet can be created automatically using [Twitter](https://twitter.com). Simply, tweet a message containing hashtag [#adsTestnet](https://twitter.com/hashtag/adsTestnet), Your public key (PK), and signature (SG). Don’t forget to mention [@adsharesNet](https://twitter.com/adsharesNet).
 
 Below is the sample tweet.
 ```
