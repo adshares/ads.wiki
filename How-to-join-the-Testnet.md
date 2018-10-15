@@ -2,7 +2,7 @@
 
 The Testnet is Adshares' testing environment.
 It is a place where all applications will be deployed before production phase.
-Adshares' intention is to run production ready code in Testnet and make it available to all interested parties including advertisers, publishers, master node operators, and exchanges who wish to trial the Adshares’ solutions.
+Adshares' intention is to run production ready code in Testnet and make it available to master node operators and exchanges who wish to trial the Adshares’ solutions.
 Everyone is invited to participate. 
  
 
