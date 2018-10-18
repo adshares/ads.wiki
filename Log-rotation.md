@@ -1,5 +1,3 @@
-# Log rotation
-
 ADS logs can grow in size fairly fast, so we recommend you set up logrotate. 
 
 ## Installation
