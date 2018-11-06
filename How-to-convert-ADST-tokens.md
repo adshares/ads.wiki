@@ -12,7 +12,7 @@ https://github.com/adshares/ads/wiki/ADS-API#create_account
 
 After you get your account address, you should check it. Just type it in a search field in the blockexplorer:
 
-https://operator.e11.click/blockexplorer
+https://operator.adshares.net/blockexplorer
 
 It can take a while (max 15 min.) to register your new account in blockexplorer. Please note if the `Id` and `Public Key` are correct.
 
