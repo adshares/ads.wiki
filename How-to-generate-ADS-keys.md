@@ -1,3 +1,9 @@
+## Online tool
+
+You can generate keys by using our online tool: https://conversion.adshares.net/key
+
+Store the secret keys safely. Only the public key and signatures can be revealed. **The seed phrase and the secret key must not be transferred to anyone.**
+
 ## Compilation of key program
 
 The software is developed for Linux platform. There is no intent to support other platforms. The software was tested on Debian and Ubuntu. To compile the software You need boost and ssl libraries. Check the Makefile if anything else is missing.
@@ -19,7 +25,7 @@ Then proceed to compile key generation program
 cd ads/external/ed25519
 make
 ```
-## Key generation
+### Key generation
 
 After successful compilation please run `./key` program with your desired secret passphrase.
 Please use at least 16 random characters. Please use a good source of entropy to generate passphrase.
@@ -39,4 +45,4 @@ PK: 124793C618E3D25A96011F690EB00089144D89FB58FB96D7A3BFCEC78DFF5F8A
 SG: C248A65080E7CED9081DDB3C849A17AEC102B3D044A3F38E530DD28A4AC9B3D5934B5ECA3306894BDCF0B3D8951F0FB339889CBC3D63EF3A54E6FA6EAD2C1A00
 ```
 
-Please store your secret key (SK) securely and copy PK and SG.
+**Please store your secret key (SK) securely and copy PK and SG.**
