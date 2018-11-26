@@ -25,15 +25,15 @@ It is important to use host from the Testnet.
 
 In table below are listed initial nodes.
 
-|nodeId|host|port|operator address
-|---|---|---|---|
-|0001|t01.e11.click|6511|http://operator1.e11.click/|
-|0002|t02.e11.click|6511|http://operator2.e11.click/|
-|0003|t03.e11.click|6511|http://operator3.e11.click/|
-|0004|t04.e11.click|6511|http://operator4.e11.click/|
-|0005|t05.e11.click|6511|http://operator5.e11.click/|
+Blockexplorer address: https://operator.e11.click/blockexplorer
 
-[Block explorer]( https://operator1.e11.click/blockexplorer) for Testnet is also available.
+|Node Id|Host|Port|
+|---|---|---|
+|0001|t01.e11.click|6511|
+|0002|t02.e11.click|6511|
+|0003|t03.e11.click|6511|
+|0004|t04.e11.click|6511|
+|0005|t05.e11.click|6511|
 
 ## Create account
 
