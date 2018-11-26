@@ -1,6 +1,6 @@
 ## Abstract
 
-The ADS block chain allows users to prepare transactions and execute them later.
+The ADS blockchain allows users to prepare transactions and execute them later.
 The aim of this article is to show how to sign a transaction and execute it later without the secret key.
 This flow is widely used by exchanges, because secret key does not have to be transferred anywhere (even through safe channels).
 
@@ -45,7 +45,7 @@ echo '{"run":"get_me"}' | ads
 
 Dry-run option `--dry-run` [`-d`] causes that transaction will not be sent to network.
 Dry-run is turned off by default (value equal 0). Value of 1 turns dry-run on.
-Please, note that function which read network status are not affected by this options.
+Please, note that functions which read network status are not affected by this options.
 
 #### Dry-run example
 
