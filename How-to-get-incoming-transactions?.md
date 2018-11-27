@@ -1,6 +1,6 @@
 ## Abstract
 
-The aim of this article is to explain how an owner of the particular account could list and check incoming transactions.
+This article aims to explain how an owner of the particular account could list and check incoming transactions.
 
 
 ## Requirements
@@ -195,7 +195,7 @@ Incoming transactions have field `type` equal `send_one` and field `inout` equal
 
 For those events which match the filter field, `id` should be stored to process later.
 
-In the example above only one incoming transaction is present in the log. Its id is `0001:00000EA0:0001`.
+Only one incoming transaction is present in the log example above. Its id is `0001:00000EA0:0001`.
 
 See more:
 - [API: get_log function]
@@ -300,6 +300,8 @@ Especially:
 - sender address: `txn.sender_address`
 - transaction amount: `txn.amount`
 - transaction title (memo): `txn.message`
+
+**Warning!** Field `txn.time` is insecure (it can be freely set by the user); use time of the message or the block instead.
 
 See more:
 - [API: get_transaction function]
