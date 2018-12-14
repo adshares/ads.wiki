@@ -561,6 +561,8 @@ However log entries that are younger than 0x800 blocks (MAX_LOG_AGE) will not be
 
 * `from` earliest time of the log entry in seconds since epoch as decimal number [optional].
 If time is not provided (is equal zero) the full log will be returned.
+* `type` return only transaction of specified type eg. `send_one`, `create_account` [optional].
+If type is not provided all transaction types will be returned
 
 **Fees**
 
