@@ -958,7 +958,7 @@ This transaction is not sent to the network, so there is no network fee.
 
 **Example**
 
-    echo '{"run":"get_message","block":"5B2B5B00","node":1,"node_msid":2}' | ads
+    echo '{"run":"get_message","message_id":"0005:000017A6"}' | ads
 
 
 ### log_account
