@@ -1155,7 +1155,7 @@ The last 8 bits of any node can be changed only if more than 50% of the VIP node
 
 **Parameters**
 
-* `node` node id
+* `node` node number as decimal number
 * `status` bits to set as unsigned integer 32 bit.
 
 **Fees**
@@ -1222,7 +1222,7 @@ The last 8 bits of any node can be changed only if more than 50% of the VIP node
 
 **Parameters**
 
-* `node` node id
+* `node` node number as decimal number
 * `status` bits to unset as unsigned integer 32 bit.
 
 **Fees**
