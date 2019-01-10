@@ -16,6 +16,12 @@ The client can be used for creating transaction for ADS blockchain.
 The `ads-json-rpc` is part of `ads-tool` package.
 It's installation and usage is described in details on [ads-tools project page].
 
+Adshares made publicly available JSON-RPC clients for ADS Mainnet and Testnet.
+* mainnet: https://rpc.adshares.net
+* testnet: https://rpc.e11.click
+
+Both clients have disabled transaction methods, but can send transactions to network using `send_again` method.
+
 #### Installation
 
 Binary version of `ads-json-rpc` can be installed from official _Adshares PPA_.
@@ -25,7 +31,7 @@ sudo apt-get update
 sudo apt-get install ads ads-tools
 ```
 
-#### Usage
+#### Setup
 
 Run `ads-json-rpc -h` to get the list of command line options and config file parameters.
 To ensure operation working directory must contains `settings.cfg` file with `address`, `host`, `port`, and `secret` set.
@@ -43,6 +49,11 @@ The `ads-json-rpc` client utilizes two working directories:
 
 By default working directories are the same as for `ads` client which is `$HOME/.ads`.
 They can be changed with `--working-dir` [`-w`] and `--transactions-dir` [`-t`] option.
+
+It is important that publicly available clients should forbid to execute transaction functions, eg. send_one.
+Therefore `--transactions-dir` should be set to empty directory, or at least to directory where `settings.cfg` file is NOT present.
+
+#### Usage
 
 The `ads-json-rpc` supports [JSON-RPC] specification version 2.0.
 It means that each request must have body with request id, method, parameters, and supported JSON-RPC version.
