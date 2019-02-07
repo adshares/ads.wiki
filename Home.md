@@ -222,7 +222,7 @@ The secret keys are printed in the lines starting with "SK:". The line starting 
 ```
 
 In response should be `PKEY changed` result.
-After this the admin needs a new secret key to connect to its account, so let's fix the settings.txt file.
+After this the admin needs a new secret key to connect to its account, so let's fix the settings.cfg file.
 
 ```
 echo 'port=9091' > settings.cfg
@@ -321,7 +321,7 @@ echo '5BF11F5D0130EC994F04B6C5321566A853B7393C33F12E162A6D765ADCCCB45C' > key/ke
 chmod go-r key/key.txt
 ```
 
-The configuration file (options.txt) indicates an initial peer address that we want to start syncing from.
+The configuration file (options.cfg) indicates an initial peer address that we want to start syncing from.
 Now we should be able to connect the new node to the network.
 
 ```
