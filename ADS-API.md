@@ -174,7 +174,7 @@ name | description
 [get_account](#get_account) | get account info by address
 [get_blocks](#get_blocks) | download and store block headers
 [get_broadcast](#get_broadcast) | download broadcast messages
-[get_log](#get_log) | download and store my transaction log
+[get_log](#get_log) | download and store transaction log
 [get_me](#get_me) | get my account info
 [get_transaction](#get_transaction) | get info about a single transaction
 [get_vipkeys](#get_vipkyes) | get list of public keys of VIP nodes
@@ -548,7 +548,7 @@ If the supplied block time is in an unknown, future block the node will return a
 
 ### get_log
 
-Download and store my transaction log. The log includes incoming and outgoing transactions.
+Download and store transaction log. The log includes incoming and outgoing transactions.
 With every `get_log` method call `ads` will read the local log archive of the user to load the time of the latest downloaded log entry.
 `ads` will then request from the node log entries not earlier than the time loaded from the archive.
 Downloaded entries will be checked for duplicates and appended to the local archive.
@@ -559,8 +559,9 @@ However log entries that are younger than 0x800 blocks (MAX_LOG_AGE) will not be
 
 **Parameters**
 
+* `address` address of an account which log will be read [optional]. Account must be in the same node as an account issuing the request
 * `from` earliest time of the log entry in seconds since epoch as decimal number [optional].
-If time is not provided (is equal zero) the full log will be returned.
+If time is not provided (is equal zero) the full log will be returned
 * `type` return only transaction of specified type eg. `send_one`, `create_account` [optional].
 If type is not provided all transaction types will be returned
 
