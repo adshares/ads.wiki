@@ -202,6 +202,7 @@ Broadcast a message on the network.
 **Parameters**
 
 * `message` hexadecimal string (without leading '0x', with even number of character). Maximum size of message is 32000 bytes. It means that maximum length of message string is 64000, because every byte is encoded as two characters.
+* `message_ascii` ASCII string. Maximum size of message is 32000 bytes. It means that at maximum 32000 characters can be sent. This parameter can be used as alternative for `message`. Using both parameters will generate an error.
 
 **Fees**
 
@@ -216,6 +217,7 @@ On success returns the updated local [user account object](#user-account-object)
 **Errors**
 
 * time of the transaction (set by the `ads` program) must not be bigger than node's current clock time + 1 second
+* parameter `message` and `message_ascii` cannot be used together in one request
 
 **Example**
 
