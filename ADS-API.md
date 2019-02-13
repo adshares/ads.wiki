@@ -566,6 +566,7 @@ However log entries that are younger than 0x800 blocks (MAX_LOG_AGE) will not be
 If time is not provided (is equal zero) the full log will be returned
 * `type` return only transaction of specified type eg. `send_one`, `create_account` [optional].
 If type is not provided all transaction types will be returned
+* `full` allows to access log of deleted accounts. For 1 full log is returned, for 0 (default) only current user log is returned. This parameter is useful when one account was deleted and another user has received it. By default user can only see events from time of his account creation. When full option is set to 1, user can see events before his account creation, if there were any.
 
 **Fees**
 
