@@ -23,7 +23,7 @@ Let's start with the main panel. Depending on whether you already have a seed ph
 
 In case you don’t have a seed phrase, you need to follow the procedure described below: 
 
-- Hit the start button. The plugin will ask you to enter and confirm password. After accepting the Terms of Use, the plugin will assign a seed phrase. As soon as you write down the seed phrase and store it in a safe place, you are good to go.
+- Hit the start button. The plugin will ask you to enter and confirm the password. After accepting the Terms of Use, the plugin will assign a seed phrase. As soon as you write down the seed phrase and store it in a safe place, you are good to go.
 
 ![Configuration](https://raw.githubusercontent.com/wiki/adshares/ads/plugin1.png)
 
@@ -62,7 +62,7 @@ Once you click the transaction ID, you are transferred to the Block Explorer, wh
 
 ## Importing private keys
 
-ADS Wallet also offers private keys import. In order to import your private key, you need to access the menu from the main panel, then go into Settings. Next, you simply hit "Manage keys" and "Import new key". It's necessary to type in your key name and private key. The plugin can also check if the private key is correct. It's possible to verify it using your public key. You can view your keys once you click the yellow icon. The plugin can handle up to 20 imported private keys. 
+ADS Wallet also offers private keys import. To import your private key, you need to access the menu from the main panel, then go into Settings. Next, you simply hit "Manage keys" and "Import new key". It's necessary to type in your key name and private key. The plugin can also check if the private key is correct. It's possible to verify it using your public key. You can view your keys once you click the yellow icon. The plugin can handle up to 20 imported private keys. 
 
 ![Importing private keys](https://raw.githubusercontent.com/wiki/adshares/ads/plugin6.png)
 
@@ -72,6 +72,6 @@ ADS Wallet also offers private keys import. In order to import your private key,
 
 ADS Wallet uses our own JSON-RPC to communicate with blockchain. It is publicly available on our [GitHub](https://github.com/adshares/ads-tools) along with the documentation.
 
-For some users it may be more convenient to use the plugin in a separate browser window. In order to switch to this mode you just need to click “Expand view” in the Main Menu.
+For some users, it may be more convenient to use the plugin in a separate browser window. In order to switch to this mode you just need to click “Expand view” in the Main Menu.
 
 The Chrome version of our plugin supports Google Chrome synchronization, which means it can be synchronized across many devices. 
