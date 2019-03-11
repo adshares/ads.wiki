@@ -12,6 +12,12 @@ Available ADS exchanges:
 | Graviex   | https://graviex.net    | [BTC](https://graviex.net/markets/adsbtc) [GIO](https://graviex.net/markets/adsgio) [LTC](https://graviex.net/markets/adsltc) [USDT](https://graviex.net/markets/adsusdt) |
 | PicoStocks | https://picostocks.com | [BTC](https://picostocks.com/assets/market/7/2) [ETH](https://picostocks.com/assets/market/7/3) |
 
+You can track ADS on many websites, e.g.:
+
+- https://www.coingecko.com/en/coins/adshares/
+- https://coinmarketcap.com/currencies/adshares/
+- https://coinpaprika.com/waluta/ads-adshares/
+
 ### ADST
 
 Available ADST exchanges:
