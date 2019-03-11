@@ -37,7 +37,7 @@ Blockexplorer address: https://operator.e11.click/blockexplorer
 
 ## Create an account
 
-ADS Testnet account can be created automatically using browser Wallet. Download it from [Chrome Web Store](https://chrome.google.com/webstore/detail/adswallet/icdmhohjiemadeeiakaeicoccocpaljp) or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/ads-wallet/).
+ADS Testnet account can be created automatically using [browser Wallet](https://github.com/adshares/ads/wiki/How-to-use-ADS-Wallet).
 
 After installation, You should switch to the testnet (link at the bottom of the page), configure Wallet and click 'Get free account' button. Now You can copy Your account address.
 
