@@ -12,8 +12,6 @@ Available ADS exchanges:
 | Graviex   | https://graviex.net    | [BTC](https://graviex.net/markets/adsbtc) [GIO](https://graviex.net/markets/adsgio) [LTC](https://graviex.net/markets/adsltc) [USDT](https://graviex.net/markets/adsusdt) |
 | PicoStocks | https://picostocks.com | [BTC](https://picostocks.com/assets/market/7/2) [ETH](https://picostocks.com/assets/market/7/3) |
 
-Depending on the exchange you can purchase ADS using BTC, ETH, LTC, GIO, USDT.
-
 ### ADST
 
 Available ADST exchanges:
@@ -23,8 +21,6 @@ Available ADST exchanges:
 | CoinExchange | https://www.coinexchange.io | [BTC](https://www.coinexchange.io/market/ADST/BTC) [ETH](https://www.coinexchange.io/market/ADST/ETH) |
 | Mercatox | https://mercatox.com | [BTC](https://mercatox.com/exchange/ADST/BTC) [ETH](https://mercatox.com/exchange/ADST/ETH) |
 | PicoStocks | https://picostocks.com | [BTC](https://picostocks.com/assets/market/52/2) [ETH](https://picostocks.com/assets/market/52/3) |
-
-Depending on the exchange you can purchase ADST using either BTC or ETH.
 
 Next you should [convert your ADST into ADS](https://github.com/adshares/ads/wiki/How-to-convert-ADST-tokens).
 Please note that ADST will be available only until **June 30, 2019**. After this date it will not be possible to convert ADST into ADS anymore. 
