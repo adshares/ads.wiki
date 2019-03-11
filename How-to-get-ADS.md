@@ -1,4 +1,4 @@
-There are few ways of getting ADS coins:
+There are few ways of getting ADS coins.
 
 ## Cryptocurrency exchanges
 
