@@ -1,4 +1,4 @@
-There are few ways of getting ADS coins.
+There are several ways of getting ADS coins.
 
 ## Cryptocurrency exchanges
 
@@ -16,7 +16,7 @@ You can track ADS on many websites, e.g.:
 
 - https://www.coingecko.com/en/coins/adshares/
 - https://coinmarketcap.com/currencies/adshares/
-- https://coinpaprika.com/waluta/ads-adshares/
+- https://coinpaprika.com/coin/ads-adshares/
 
 ### ADST
 
