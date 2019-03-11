@@ -1,19 +1,14 @@
 ## The Testnet 
 
-The Testnet is Adshares' testing environment.
-It is a place where all applications will be deployed before the production phase.
-Adshares' intention is to run production-ready code in Testnet and make it available to master node operators and exchanges who wish to trial the Adshares’ solutions.
-Everyone is invited to participate. 
- 
+Testnet is Adshares' testing environment. It is a place where all applications will be deployed before the production phase. Adshares' intention is to run production-ready code in the Testnet and make it available to master node operators and exchanges who wish to try out Adshares’ solutions. Everyone is invited to take part. Testnet block explorer is available here:
+
+https://operator.e11.click/blockexplorer
 
 ### Testnet comparison with the production environment 
 
-Although applications in Testnet are ready for production deployment, this environment cannot be used for commercial purposes.
-Stability (thus security) of Testnet is lower.
-Adshares does not assure continuity of services.
-It is possible that Testnet will be restarted from scratch and some data will be lost. 
+Although applications in the Testnet are ready for production deployment, this environment cannot be used for commercial purposes. Stability (thus security) of the Testnet is lower. Adshares does not assure continuity of services. It is possible that the Testnet will be restarted and some data will be lost.
 
-It is highly discouraged to use the same credentials (secret keys) in Testnet and in the production environment. 
+**We strongly advise NOT TO USE the same credentials (secret keys) in the Testnet and in the production environment.**
 
 
 ### Test network structure 
@@ -25,8 +20,6 @@ It is important to use host from the Testnet.
 
 In the table below are listed initial nodes.
 
-Blockexplorer address: https://operator.e11.click/blockexplorer
-
 |Node Id|Host|Port|
 |---|---|---|
 |0001|t01.e11.click|6511|
@@ -35,21 +28,22 @@ Blockexplorer address: https://operator.e11.click/blockexplorer
 |0004|t04.e11.click|6511|
 |0005|t05.e11.click|6511|
 
-## Create an account
+## Creating an account
 
 ADS Testnet account can be created automatically using [browser Wallet](https://github.com/adshares/ads/wiki/How-to-use-ADS-Wallet).
 
-After installation, You should switch to the testnet (link at the bottom of the page), configure Wallet and click 'Get free account' button. Now You can copy Your account address.
+After the installation you should switch to the Testnet, configure ADS Wallet and click "Get free account" button. Now you can copy your account address.
 
 ### Get free test coins
 
-You can get coins using [Twitter](https://twitter.com). Simply, tweet a message containing hashtag [#adsTestnet](https://twitter.com/hashtag/adsTestnet) and Your account address. Don’t forget to mention [@adsharesNet](https://twitter.com/adsharesNet).
+You can get coins using Twitter. Simply, tweet a message containing [#adsTestnet](https://twitter.com/hashtag/adsTestnet) hashtag and your account address. Don’t forget to mention [@adsharesNet](https://twitter.com/adsharesNet).
 
 Below is the sample tweet.
 ```
 @adsharesNet fill up my account 0003-0000000B-6E87 in #adsTestNet
 ```
-In a few minutes, You should receive a response with success info. Your account will have a sufficient amount of 1024 ADS to perform tests. Three accounts per user can be created at most.
+
+You should receive a response with success info within a few minutes. Your account will have 1024 ADS, which is sufficient to perform tests. Three accounts per user can be created at most.
 
 
 [ads client]: https://github.com/adshares/ads
