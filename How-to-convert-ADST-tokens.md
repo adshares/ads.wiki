@@ -1,3 +1,5 @@
+**Please keep in mind that ADST stored on cryptocurrency exchanges must be also converted. Exchanges are not automatically converting ADST into ADS, that is why it is necessary to transfer ADST to a wallet first (e.g. MEW / MetaMask) and then follow the procedure.**
+
 ## Install and configure ADS Wallet 
 
 A detailed instruction covering ADS Wallet installation and configuration, as well as new account creation is available [here](https://github.com/adshares/ads/wiki/How-to-use-ADS-Wallet).
