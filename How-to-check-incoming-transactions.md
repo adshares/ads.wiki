@@ -1,112 +1,50 @@
 ## Abstract
 
-This article aims to explain how an owner of the particular account could list and check incoming transactions.
-
+This article aims to explain how an owner of a particular account could list and check incoming transactions.
 
 ## Requirements
 
 ### Blockchain network account
 
 Every user of ADS blockchain needs an account to connect to the network.
-An account can be created by the node operator.
-
-See more:
-- [API: create_account function]
-- [How to join the Testnet]
+An account can be created by the node operator or [Browser Wallet](https://github.com/adshares/ads/wiki/How-to-use-ADS-Wallet).
 
 #### Address
 
 The address is needed to indicate the transaction's sender.
 Every account has a unique address assigned during creation.
 
-See more:
-- [List of accounts]
-- [List of testnet accounts]
-
 #### Secret key
 
 The secret key is needed to sign the transaction.
 **Secret key** is private and should not be revealed to anyone.
 
-See more:
-- [How to generate ADS keys?]
-
 #### IP address and port of node
 
 Node's IP address and port must be known to connect to the network and send transaction.
 
-See more: 
-- [List of nodes]
-- [List of testnet nodes]
+### Communication with the node
 
-### Wallet program `ads`
-
-All the operations performed on the ADS blockchain are done using the ADS wallet program `ads`.
-Installation and usage are described in details on [ADS project page].
-
-See more:
-- [ADS installation]
-
-#### Installation
-
-A binary version of `ads` can be installed from official _Adshares PPA_.
-```
-sudo add-apt-repository ppa:adshares/releases -y
-sudo apt-get update
-sudo apt-get install ads
-```
-
-#### Usage
-
-Run `ads -h` to get the list of command line options and config file parameters.
-While all options can be written in a command line, it is suggested to create `settings.cfg` file to store `address`, `host`, `port`, and `secret`.
-Below is sample content of `settings.cfg` file.
-```
-port=6511
-host=127.0.0.1
-address=0001-00000000-XXXX
-secret=0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF
-```
-Above file should be placed in `ads` working directory.
-By default working directory is `$HOME/.ads`, but it can be changed with `--work-dir` [`-w`] option.
-
-`ads` support commands in JSON format.
-It also returns responses in JSON format.
-
-The simplest command `get_me` does not need any parameters.
-You can run `ads` and then type `{"run":"get_me"}`.
-Below is presented more convenient usage with stdout pipe.
-```
-echo '{"run":"get_me"}' | ads
-```
-
-All functions are described in details on [ADS-API] page.
-
-See more:
-- [API: get_me function]
+All the operations performed on the ADS blockchain are done using the ADS wallet program [`ads`](https://github.com/adshares/ads/wiki#installation) or [JSON-RPC](https://github.com/adshares/ads/wiki/How-to-generate-transactions-offline-with-JSON-RPC#json-rpc-client-for-ads).
 
 ## Collecting transactions' ids from account's log
 
 To get the account's log user needs to call `get_log` function.
 
-
 Function `get_log` takes one parameter: `from`.
 Parameter `from` is the earliest time of the log entry in seconds since epoch as a decimal number.
 If time is not provided (is equal zero) the full log will be returned.
 
-Call without parameter
-```
-{"run":"get_log"}
-```
 Call with parameter `from`
 ```
-{"run":"get_log","from":"1543247363"}
+{"run":"get_log","from":"1543247363"} #ads
+{"jsonrpc":"2.0","id":"1","method":"get_log", "params":{"address":"0001-00000004-DBEB","from":1543247363}} #JSON-RPC
 ```
 
-Below is sample response. Account's events are in `log` array.
+Below is a sample response. Account's events are in `log` array.
 Log array can be empty if there are no events in the selected period.
 Each event has `time`, `date`, `type`, and `type_no` fields.
-Different types of events have a different structure.
+Different types of events have different structure.
 ```
 {
 	"current_block_time": "1543244800",
@@ -204,13 +142,13 @@ See more:
 
 If transaction id is known, it should be checked in ADS blockchain.
 Transaction checking is divided into two parts:
-- collecting block headers
+- collecting block headers (**required only when using `ads` program**)
 - comparing transaction id with collected headers
 
 
 ### Collecting block header
 
-Collecting block header should be done before checking transaction ids.
+Collecting the block header should be done before checking transaction ids.
 
 Collecting header depends on calling `get_blocks` function as long as all header will be updated.
 ```
@@ -218,7 +156,7 @@ Collecting header depends on calling `get_blocks` function as long as all header
 ```
 
 All headers are updated when a value of `updated_blocks` is equal 0.
-Below is sample response after successful update.
+Below is sample response after a successful update.
 ```
 {
     "current_block_time": "1543249408",
@@ -240,7 +178,8 @@ See more:
 Comparing transaction id with collected headers needs to call `get_transaction` function.
 It takes one required parameter `txid` - transaction id.
 ```
-{"run":"get_transaction","txid":"0001:00000EA0:0001"}
+{"run":"get_transaction","txid":"0001:00000EA0:0001"} #ads
+{"jsonrpc":"2.0","id":"1","method":"get_transaction", "params":{"txid":"0001:00000EA0:0001"}} #JSON-RPC
 ```
 
 Below is sample response
@@ -306,15 +245,6 @@ Especially:
 See more:
 - [API: get_transaction function]
 
-[ADS project page]: https://github.com/adshares/ads
-[ADS-API]: https://github.com/adshares/ads/wiki/ADS-API#methods
-[How to generate ADS keys?]: https://github.com/adshares/ads/wiki/How-to-generate-ADS-keys
-[List of nodes]: https://operator.adshares.net/blockexplorer/nodes
-[List of testnet nodes]:https://operator.e11.click/blockexplorer/nodes
-[List of accounts]: https://operator.adshares.net/blockexplorer/accounts
-[List of testnet accounts]:https://operator.e11.click/blockexplorer/accounts
-[ADS installation]: https://github.com/adshares/ads/wiki#installation
-[How to join the Testnet]: https://github.com/adshares/ads/wiki/How-to-join-the-Testnet
 [API: create_account function]: https://github.com/adshares/ads/wiki/ADS-API#create_account
 [API: get_me function]: https://github.com/adshares/ads/wiki/ADS-API#get_me
 [API: get_log function]: https://github.com/adshares/ads/wiki/ADS-API#get_log
