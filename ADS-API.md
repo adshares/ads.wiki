@@ -1,5 +1,39 @@
 This document describes the format of the communication with the ADS wallet program (`ads`).
 
+## Methods
+
+Methods are defined using the `run` input parameter.
+
+name | description
+--- | ---
+[broadcast](#broadcast) | broadcast a message on the network
+[change_account_key](#change_account_key) | change public key of my account
+[change_node_key](#change_node_key) | change public key of a node
+[create_account](#create_account) | create new user account
+[create_node](#create_node) | create new node
+[decode_raw](#decode_raw) | decode transaction
+[get_account](#get_account) | get account info by address
+[get_blocks](#get_blocks) | download and store block headers
+[get_broadcast](#get_broadcast) | download broadcast messages
+[get_log](#get_log) | download and store transaction log
+[get_me](#get_me) | get my account info
+[get_transaction](#get_transaction) | get info about a single transaction
+[get_vipkeys](#get_vipkyes) | get list of public keys of VIP nodes
+[get_signatures](#get_signatures) | get signatures of a block
+[get_block](#get_block) | get block header and list of nodes
+[get_accounts](#get_accounts) | get account of a node
+[get_message_list](#get_message_list) | get list of messages in a block
+[get_message](#get_message) | get message in a block
+[log_account](#log_account) | record account state in network
+[retrieve_funds](#retrieve_funds) | retrieve funds from a remote node
+[send_again](#send_again) | resend a transaction
+[send_one](#send_one) | send payment to one destination
+[send_many](#send_many) | send payment to many destinations
+[set_account_status](#set_account_status) | set status bits of a user account
+[set_node_status](#set_node_status) | set status bits of a node
+[unset_account_status](#unset_account_status) | unset status bits of a user account
+[unset_node_status](#unset_node_status) | unset status bits of a node
+
 ## Command line parameters and config file options
 
 Run `ads -h` to get the list of command line options and config file parameters.
@@ -158,40 +192,6 @@ Wire transfer transactions have a variable fee proportional to the transferred a
 Many examples start with the [get_me](#get_me) method call.
 This call is needed for `ads` to load the latest account data (the account msid and hash) to correctly sign the next transaction.
 This call is not needed if the account msid and hash is provided as command line option or is set in the settings.cfg file.
-
-## Methods
-
-Methods are defined using the `run` input parameter.
-
-name | description
---- | ---
-[broadcast](#broadcast) | broadcast a message on the network
-[change_account_key](#change_account_key) | change public key of my account
-[change_node_key](#change_node_key) | change public key of a node
-[create_account](#create_account) | create new user account
-[create_node](#create_node) | create new node
-[decode_raw](#decode_raw) | decode transaction
-[get_account](#get_account) | get account info by address
-[get_blocks](#get_blocks) | download and store block headers
-[get_broadcast](#get_broadcast) | download broadcast messages
-[get_log](#get_log) | download and store transaction log
-[get_me](#get_me) | get my account info
-[get_transaction](#get_transaction) | get info about a single transaction
-[get_vipkeys](#get_vipkyes) | get list of public keys of VIP nodes
-[get_signatures](#get_signatures) | get signatures of a block
-[get_block](#get_block) | get block header and list of nodes
-[get_accounts](#get_accounts) | get account of a node
-[get_message_list](#get_message_list) | get list of messages in a block
-[get_message](#get_message) | get message in a block
-[log_account](#log_account) | record account state in network
-[retrieve_funds](#retrieve_funds) | retrieve funds from a remote node
-[send_again](#send_again) | resend a transaction
-[send_one](#send_one) | send payment to one destination
-[send_many](#send_many) | send payment to many destinations
-[set_account_status](#set_account_status) | set status bits of a user account
-[set_node_status](#set_node_status) | set status bits of a node
-[unset_account_status](#unset_account_status) | unset status bits of a user account
-[unset_node_status](#unset_node_status) | unset status bits of a node
 
 ## Methods reference
 
