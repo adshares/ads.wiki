@@ -996,8 +996,8 @@ No errors specific to this method are returned by `ads`.
 Retrieve funds from a remote node.
 The public key of the account on the remote node must match the key of my account.
 This method must be called 2 times to retrieve funds.
-The remote account must be silent for 256 blocks before executing the first transaction (initiation).
-Another 256 blocks must pass after initiation to finally retrieve the funds with the second call.
+The remote account must be silent for 2048 blocks before executing the first transaction (initiation).
+Another 2048 blocks must pass after initiation to finally retrieve the funds with the second call.
 All funds from the remote account will be transferred.
 This method does not require the intervention of the remote node.
 This method is useful in case of node failure or dispute with the node.
