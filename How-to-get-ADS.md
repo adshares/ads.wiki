@@ -29,16 +29,6 @@ Available ADST exchanges:
 Next you should [convert your ADST into ADS](https://github.com/adshares/ads/wiki/How-to-convert-ADST-tokens).
 Please note that ADST will be available only until **June 30, 2019**. After this date it will not be possible to convert ADST into ADS anymore. 
 
-## Purchasing directly
-
-Purchasing ADS directly (without registering at cryptocurrency exchanges) using a plugin located at https://adshares.net website. 
- 
-![CryptoWolf](https://raw.githubusercontent.com/wiki/adshares/ads/cw1.png)
-
-Please, note that transaction fees may apply (depending on the service provider; for more details visit https://cryptowolf.eu/). 
-
-![CryptoWolf](https://raw.githubusercontent.com/wiki/adshares/ads/cw2.png)
-
 ## Airdrops and campaigns
 
 Also, we recommend following our Twitter profile [@adsharesNet](http://adshar.es/twitter), where we are announcing airdrops and campaigns in which you can earn ADS (e.g. crowdholding.com campaigns) 
