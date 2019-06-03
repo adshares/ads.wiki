@@ -1,5 +1,7 @@
 **Please keep in mind that ADST stored on cryptocurrency exchanges must be also converted. Exchanges are not automatically converting ADST into ADS, that is why it is necessary to transfer ADST to a wallet first (e.g. MEW / MetaMask) and then follow the procedure.**
 
+**Please, read the entire instruction before you start the conversion. If you have any doubts, you can refer to the simplified version of our instruction created by rus33 - one of our Reddit community members: http://adshar.es/EasyConversion**
+
 ***
 
 Please, remember that ADST -> ADS conversion ends on the **30th of June 2019**. After this date, it will not be possible to convert ADST into ADS anymore.
