@@ -59,6 +59,7 @@ In the next step, you need to review transfer data. At this point, you can also 
 
 Once you click the transaction ID, you are transferred to the Block Explorer, where you can check your account balance. It's visible after approx. 15 minutes, as soon as the blockchain scans it. It is also possible to access Block Explorer from the main panel after clicking the "Details" button.
 
+If you want to know how to transfer your funds from the Adshares platform to your ADS Wallet, click [here](https://github.com/adshares/adserver/wiki/How-to-use-Advertising-Ecosystem#how-to-withdraw-ads-coins-from-the-platform).  
 
 ## Importing private keys
 
