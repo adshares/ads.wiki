@@ -6,11 +6,10 @@ There are several ways of getting ADS coins.
 
 ## Cryptocurrency exchanges
 
-You can purchase ADS coin on two cryptocurrency exchanges:
+You can purchase ADS coins on a cryptocurrency exchange:
 
 | Name      | URL                    | Markets |
 |-----------|------------------------|---------|
-| Bitker    | https://www.bitker.com | [BTC](https://www.bitker.com/#/bbTrades/ads_btc) |
 | Graviex   | https://graviex.net    | [BTC](https://graviex.net/markets/adsbtc) [GIO](https://graviex.net/markets/adsgio) [LTC](https://graviex.net/markets/adsltc) [USDT](https://graviex.net/markets/adsusdt) |
 
 You can track ADS on many websites, e.g.:
