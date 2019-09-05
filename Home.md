@@ -14,7 +14,7 @@ The main features of the ADS Blockchain can be summarized as follows:
 
 ## Details
 
-A [white paper](docs/Whitepaper.pdf) provides a more detailed description of the concept of the Enterprise Service Chain which is foundation of the ADS Blockchain.
+A [white paper](https://adshares.net/assets/ESC.pdf) provides a more detailed description of the concept of the Enterprise Service Chain which is foundation of the ADS Blockchain.
 
 ## Installation
 
