@@ -95,4 +95,5 @@ When you prepare seed and address, follow the instruction:
 - Set account name
 - Provide account address (in format: XXXX-XXXXXXXX-XXXX)
 - Click ‘import’
+
 Success! Your account is restored now, dear ADS hodlers.
