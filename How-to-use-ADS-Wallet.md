@@ -77,7 +77,7 @@ For some users, it may be more convenient to use the plugin in a separate browse
 
 The Chrome version of our plugin supports Google Chrome synchronization, which means it can be synchronized across many devices. 
 
-![How to restore ADS Wallet from seed phrase]
+## How to restore ADS Wallet from seed phrase
 
 To restore your old ADS Wallet account, prepare two things:
 1. Seed phrase
