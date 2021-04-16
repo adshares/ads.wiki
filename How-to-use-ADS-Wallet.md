@@ -76,3 +76,23 @@ ADS Wallet uses our own JSON-RPC to communicate with blockchain. It is publicly 
 For some users, it may be more convenient to use the plugin in a separate browser window. In order to switch to this mode you just need to click “Expand view” in the Main Menu.
 
 The Chrome version of our plugin supports Google Chrome synchronization, which means it can be synchronized across many devices. 
+
+![How to restore ADS Wallet from seed phrase]
+
+To restore your old ADS Wallet account, prepare two things:
+1. Seed phrase
+2. Account address
+
+Having problems with finding your account address? Try to find your account by the amount of available funds and activity. Use this link to search accounts.
+https://operator.adshares.net/blockexplorer/accounts?page=3&sort=balance&order=desc
+
+When you prepare seed and address, follow the instruction:
+- Download ADS Wallet as browser extension
+- In the first view, click ‘Restore the vault from a seed’
+- Enter seed phrase (in small letters, divided by spaces)
+- Set new password
+- Click ‘Import account’
+- Set account name
+- Provide account address (in format: XXXX-XXXXXXXX-XXXX)
+- Click ‘import’
+Success! Your account is restored now, dear ADS hodlers.
