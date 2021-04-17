@@ -25,3 +25,15 @@ We recommend following our Twitter profile [@adsharesNet](http://adshar.es/twitt
 ## Earning ADS as a Publisher
 
 If you own a website you can join Adshares network as a Publisher, place our ad unit on your site and earn ADS based on your site views. 
+
+## Adshares (ADS) Quick buy.
+
+Skyrocket your cryptocurrency portfolio with Adshares.
+There are many ways to become ADS holder. Choose one of them and take part of the most promising blockchain project in advertising.
+
+Buy ADS with crypto - quickly purchase with top cryptocurrencies like Bitcoin, Ethereum and 50 more coins.
+Become ADS coin owner in minutes using crypto payment gateway. Proceed your payment in just a few clicks.
+
+Receive ADS right in to your wallet. Install ADS Wallet as browser extension, secure seed phrase and use generated address to receive purchased coins.
+
+https://adshares.net/buy
