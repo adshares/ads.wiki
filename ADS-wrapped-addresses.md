@@ -1,4 +1,4 @@
-Wrapped addresses
+# Adshares (ADS) wrapped addresses
 
 ERC-20 Contract
 0xcfcecfe2bd2fed07a9145222e8a7ad9cf1ccd22a
