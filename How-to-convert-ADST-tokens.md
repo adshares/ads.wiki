@@ -48,3 +48,5 @@ Every conversion is checked manually, so it usually takes up to 24-48 hours. You
 https://conversion.adshares.net/status
 
 Once the conversion process is over your account balance will be increased by the equivalent of your burned tokens in ADS. In case the conversion takes longer do not hesitate to message us on [Telegram](http://adshar.es/Telegram).
+
+Update: conversion ended.
