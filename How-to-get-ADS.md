@@ -11,6 +11,8 @@ You can purchase ADS coins on a cryptocurrency exchange:
 | Name      | URL                    | Markets |
 |-----------|------------------------|---------|
 | Graviex   | https://graviex.net    | [BTC](https://graviex.net/markets/adsbtc) [GIO](https://graviex.net/markets/adsgio) [LTC](https://graviex.net/markets/adsltc) [USDT](https://graviex.net/markets/adsusdt) |
+| Uniswap | https://app.uniswap.org/ | [ETH ERC-20](https://app.uniswap.org/#/swap?outputCurrency=0xcfcecfe2bd2fed07a9145222e8a7ad9cf1ccd22a) |
+| PancakeSwap | https://exchange.pancakeswap.finance/ | [BNB BEP-20](https://exchange.pancakeswap.finance/#/swap?outputCurrency=0xcfcecfe2bd2fed07a9145222e8a7ad9cf1ccd22a) |
 
 You can track ADS on many websites, e.g.:
 
