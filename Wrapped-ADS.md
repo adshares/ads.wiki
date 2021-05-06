@@ -47,5 +47,7 @@ Gateway issued `49996 ADS` on BSC, 4 ADS was taken for gas fee, which was much c
 ### How to unwrap ADS
 Each token contract has `Unwrap` method that can be used to burn wrapped token. `Unwrap `method takes ADS address as argument which allows to specify where uwrapped ADS should go to.
 
+BSC example: https://bscscan.com/tx/0xc017a831ad41b8be01095806777f3c681cf5de61bcd0349c60c4535c33067818
 
-
+It was processed as:
+https://operator.adshares.net/blockexplorer/transactions/0001:0001C1DA:0001
