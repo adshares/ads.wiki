@@ -45,11 +45,12 @@ https://bscscan.com/tx/0x42651c4d89dafca50cc0daeee7420423a567983f26e253500b9fcf6
 Gateway issued `49996 ADS` on BSC, 4 ADS was taken for gas fee, which was much cheaper than on eth.
 
 ### How to unwrap ADS
+
+*You can use tool to unwrap using MetaMask: https://wallet.adshares.net/*
+
 Each token contract has `Unwrap` method that can be used to burn wrapped token. `Unwrap `method takes ADS address as argument which allows to specify where uwrapped ADS should go to.
 
 BSC example: https://bscscan.com/tx/0xc017a831ad41b8be01095806777f3c681cf5de61bcd0349c60c4535c33067818
 
 It was processed as:
 https://operator.adshares.net/blockexplorer/transactions/0001:0001C1DA:0001
-
-You can use tool to unwrap using MetaMask: https://wallet.adshares.net/
