@@ -46,7 +46,7 @@ Gateway issued `49996 ADS` on BSC, 4 ADS was taken for gas fee, which was much c
 
 ### How to unwrap ADS
 
-*You can use tool to unwrap using MetaMask: https://wallet.adshares.net/*
+**You can use tool to unwrap using MetaMask: https://wallet.adshares.net/**
 
 Each token contract has `Unwrap` method that can be used to burn wrapped token. `Unwrap `method takes ADS address as argument which allows to specify where uwrapped ADS should go to.
 
