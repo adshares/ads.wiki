@@ -51,3 +51,5 @@ BSC example: https://bscscan.com/tx/0xc017a831ad41b8be01095806777f3c681cf5de61bc
 
 It was processed as:
 https://operator.adshares.net/blockexplorer/transactions/0001:0001C1DA:0001
+
+You can use tool to unwrap using MetaMask: https://wallet.adshares.net/
