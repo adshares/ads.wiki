@@ -4,7 +4,7 @@ Second scheme is tied to application layer. Our Adserver network works around pr
 
 # Adshares (ADS) Dividend
 
-The fees charged by the network are added to dividend fund. However, each masternode involved in the transaction has an operating fee and its operator account receives 1/16 of the transaction fee and the remaining part of the collected fee goes to the dividend fund.
+The fees charged by the network are added to dividend fund. However, each masternode involved in the transaction has an operating fee and its operator account receives 1/5 of the transaction fee and the remaining part of the collected fee goes to the dividend fund.
 Every 2048 blocks (~ 2 weeks) the dividend fund is distributed proportionally between all accounts with a positive ADS balance and activity in last 12 months. For example, if there are 100,000 ADS in a dividend fund, a person with 387582 ADS (1% of the total) will receive 1000 ADS of the dividend, while a person with 3875 ADS will receive 10 ADS of the dividend.
 
 # ADS Wallet inactivity fee
