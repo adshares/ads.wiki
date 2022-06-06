@@ -129,7 +129,7 @@ Different types of events have different structure.
 ```
 
 To make a list of incoming transactions, a log must be filtered.
-Incoming transactions have field `type` equal `send_one` and field `inout` equal `in`.
+Incoming transactions have field `type` equal `send_one` or `send_many` and field `inout` equal `in`.
 
 For those events which match the filter field, `id` should be stored to process later.
 
@@ -150,7 +150,7 @@ Transaction checking is divided into two parts:
 
 Collecting the block header should be done before checking transaction ids.
 
-Collecting header depends on calling `get_blocks` function as long as all header will be updated.
+Collecting header depends on calling `get_blocks` function in loop as long as all header will be updated.
 ```
 {"run":"get_blocks"}
 ```
@@ -182,7 +182,9 @@ It takes one required parameter `txid` - transaction id.
 {"jsonrpc":"2.0","id":"1","method":"get_transaction", "params":{"txid":"0001:00000EA0:0001"}} #JSON-RPC
 ```
 
-Below is sample response
+Below are sample responses for `send_one` and `send_many`.
+
+Example for `send_one`:
 ```
 {
     "current_block_time": "1543249408",
@@ -234,13 +236,92 @@ Below is sample response
 }
 ```
 
-Transaction details can be read from `txn` object.
-Especially:
-- sender address: `txn.sender_address`
-- transaction amount: `txn.amount`
-- transaction title (memo): `txn.message`
+Example for `send_many`:
+```
+{
+    "current_block_time": "1654508544",
+    "previous_block_time": "1654508032",
+    "tx": {
+        "data": "140400A0050000C5CC9D6201002D3203000100",
+        "signature": "B3F18514B2539076D812E47483DD14DB9179DB2DA4C64AF0E38E8AF0B211FFD2D1DACA353F1438C56BFF62820FC502D61B16AF8D7FF1A7368A39E5BA89C78E09",
+        "time": "1654508741",
+        "account_msid": "0",
+        "account_hashin": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+        "account_hashout": "45DC956FE8D5ABBC91CFE0F26E9E5A329FEB106EE7113C32190F528825C1E646",
+        "deduct": "0.00000000000",
+        "fee": "0.00000000000"
+    },
+    "network_tx": {
+        "id": "0001:0003322D:0001",
+        "block_time": "1654507008",
+        "block_id": "629DC600",
+        "node": "1",
+        "node_msid": "209453",
+        "node_mpos": "1",
+        "size": "137",
+        "hashpath_size": "6",
+        "data": "050100500000001A74010076C79D62040001005000000024B2E17B050000000100280000004F1B242C0900000001002400000037D82332000000000100F1000000216206CC02000000D4B100F6863E653E324AC2A29710381F50498542E632DD376DDB29AD4E2F56B93CCCA41E62F9ED159B96999A02C8E36ABC89C6B986768FE7A9089763EDF10309",
+        "hashpath": [
+            "2EB240327FE9456037CC5CCF15A9939021F12709A0E68594D3B9BDDAE3D41F3C",
+            "19B0897550FF30A5DAAF070BE598F1BB39CA31349DC42BD397CF295722314A21",
+            "58F49496542F04373F304EA3DE7EC4432B585C226BE6FF553E025CE94DC337EE",
+            "9DC50BD44B3DC1DF1F741E4F0158C93F1FC70F0EE54DE708807D128E57AD0CBA",
+            "4D11B80108C04776E01A27297F9C16E08CEA8F5FAB4593A8E9EF50D82ED2B696",
+            "BEB926E8456D1E7EC9698A3C038D0E6323F55228786DB75803347BBAAA411628"
+        ]
+    },
+    "txn": {
+        "type": "send_many",
+        "node": "1",
+        "user": "80",
+        "sender_address": "0001-00000050-C19A",
+        "msg_id": "95258",
+        "time": "1654507382",
+        "wire_count": "4",
+        "sender_fee": "0.00037901302",
+        "wires": [
+            {
+                "target_node": "1",
+                "target_user": "80",
+                "target_address": "0001-00000050-C19A",
+                "amount": "0.23553225252"
+            },
+            {
+                "target_node": "1",
+                "target_user": "40",
+                "target_address": "0001-00000028-3E05",
+                "amount": "0.39395269455"
+            },
+            {
+                "target_node": "1",
+                "target_user": "36",
+                "target_address": "0001-00000024-FF89",
+                "amount": "0.00841209911"
+            },
+            {
+                "target_node": "1",
+                "target_user": "241",
+                "target_address": "0001-000000F1-6451",
+                "amount": "0.12012904993"
+            }
+        ],
+        "signature": "D4B100F6863E653E324AC2A29710381F50498542E632DD376DDB29AD4E2F56B93CCCA41E62F9ED159B96999A02C8E36ABC89C6B986768FE7A9089763EDF10309"
+    }
+}
+```
 
-**Warning!** Field `txn.time` is insecure (it can be freely set by the user); use time of the message or the block instead.
+Transaction details can be read from `txn` object.
+Especially, sender address is present in `txn.sender_address`.
+
+In case of `send_one` transfer the most important fields are:
+- `txn.amount` - transaction amount
+- `txn.message` - transaction title (memo)
+
+In case of `send_many` transfer, `txn` object holds data of all wires in `wires` array.
+The transfer to the current account can be found by `txn.wires[].target_address`.
+Amount is in `txn.wires[].amount` field.
+
+**Warning!** Field `txn.time` is insecure because it can be freely set by the user. Use time of the message or the block instead.
 
 See more:
 - [API: get_transaction function]
